@@ -23,7 +23,7 @@ export default defineConfig({
       ],
     }),
   ],
-  base:'/cv/',
+  base:'/cv',
   resolve: {
     alias: {
       '@': fileURLToPath(new URL('./src', import.meta.url))
