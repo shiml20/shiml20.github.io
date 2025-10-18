@@ -1,0 +1,172 @@
+<template>
+  <div class="profile-section">
+    <div class="profile-content">
+      <div class="profile-text">
+        <h1 class="name">Minglei Shi 史明磊</h1>
+        <p class="bio">
+          I am a first-year Ph.D student in the Department of Automation at Tsinghua University, advised by Prof. Jiwen Lu and Prof. Jie Zhou.
+          I finished my bachelor's degree in Automation at Tsinghua University in 2025.
+          My current research focuses on world models and multi-modal generative models. I'm also building a startup focus on artificial intelligence applications.
+        </p>
+        <p class="contact-note">
+          Feel free to reach out to me at 📧 <a href="mailto:sml25@mails.tsinghua.edu.cn">sml25@mails.tsinghua.edu.cn</a> for any collaboration opportunities!
+        </p>
+        <div class="contact-links">
+          <span class="contact-item">
+            Email
+            <span class="contact-tooltip">sml25@mails.tsinghua.edu.cn</span>
+          </span>
+          <span class="separator">/</span>
+          <span class="contact-item">
+            Github
+            <span class="contact-tooltip">https://github.com/shiml20/</span>
+          </span>
+          <span class="separator">/</span>
+          <span class="contact-item">
+            Phone
+            <span class="contact-tooltip">+86 132 5651 1260</span>
+          </span>
+          <span class="separator">/</span>
+          <span class="contact-item">
+            WeChat
+            <span class="contact-tooltip">13256511260</span>
+          </span>
+        </div>
+      </div>
+      <div class="profile-image">
+        <img src="/images/sml.jpg" alt="Minglei Shi" class="profile-photo" />
+      </div>
+    </div>
+  </div>
+</template>
+
+<script>
+export default {
+  name: 'Profile'
+}
+</script>
+
+<style scoped>
+.profile-container {
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 20px;
+  box-shadow: 0 10px 40px rgba(167, 139, 250, 0.15);
+  backdrop-filter: blur(10px);
+  padding: 35px;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.profile-content {
+  display: flex;
+  gap: 60px;
+  padding: 35px ;
+  align-items: flex-start;
+}
+
+.profile-text {
+  flex: 1;
+}
+
+.name {
+  color: #3b2c5f;
+  font-weight: 700;
+  font-size: 1.7em;
+  text-align: center;
+  margin-bottom: 18px;
+}
+
+.profile-text p {
+  color: #4c4464;
+  line-height: 1.7;
+  margin-bottom: 18px;
+  font-size: 15px;
+}
+
+.contact-links {
+  text-align: center;
+  margin-top: 18px;
+  font-size: 14px;
+}
+
+.separator {
+  color: #6b5c7a;
+  margin: 0 8px;
+}
+
+.contact-item {
+  color: #4c4464;
+  cursor: pointer;
+  transition: color 0.3s ease;
+  position: relative;
+  display: inline-block;
+  padding: 4px 8px;
+  font-weight: 500;
+}
+
+.contact-item:hover {
+  color: #a78bfa;
+}
+
+.contact-tooltip {
+  visibility: hidden;
+  opacity: 0;
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(59, 44, 95, 0.95);
+  color: white;
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-size: 12px;
+  white-space: nowrap;
+  transition: opacity 0.3s ease;
+  margin-top: 8px;
+  z-index: 1000;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.contact-tooltip::before {
+  content: '';
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  border: 6px solid transparent;
+  border-bottom-color: rgba(59, 44, 95, 0.95);
+}
+
+.contact-item:hover .contact-tooltip {
+  visibility: visible;
+  opacity: 1;
+}
+
+.profile-image {
+  flex-shrink: 0;
+  width: 230px;
+}
+
+.profile-image img {
+  width: 100%;
+  border-radius: 50%;
+  box-shadow: 0 8px 20px rgba(167, 139, 250, 0.3);
+  transition: all 0.4s ease;
+}
+
+.profile-image img:hover {
+  transform: scale(1.05) rotate(2deg);
+  box-shadow: 0 12px 30px rgba(167, 139, 250, 0.5);
+}
+
+@media (max-width: 768px) {
+  .profile-content {
+    flex-direction: column;
+    align-items: center;
+  }
+  
+  .profile-image {
+    width: 180px;
+  }
+}
+</style>

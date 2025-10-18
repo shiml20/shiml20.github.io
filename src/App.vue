@@ -9,146 +9,101 @@ export default {
     Header,
     Main,
     Footer,
+  },
+  data() {
+    return {
+      showBackToTop: false
+    }
+  },
+  mounted() {
+    window.addEventListener('scroll', this.handleScroll)
+  },
+  beforeUnmount() {
+    window.removeEventListener('scroll', this.handleScroll)
+  },
+  methods: {
+    handleScroll() {
+      this.showBackToTop = window.scrollY > 300
+    },
+    scrollToTop() {
+      window.scrollTo({
+        top: 0,
+        behavior: 'smooth'
+      })
+    }
   }
 }
 
 </script>
 
 <template>
-    <div>
+    <div class="app-wrapper">
+      <!-- <Header/> -->
+      <Main/>
+      <!-- <Footer/> -->
       
-      <el-container>
-        <el-header><Header/></el-header>
-        <el-main><Main/></el-main>
-        <el-footer><Footer/></el-footer>
-      </el-container>
-      
-      <!-- 回到顶部 -->
-      <el-backtop :right="40" :bottom="80" />
+      <!-- 回到顶部按钮 -->
+      <button 
+        class="back-to-top" 
+        @click="scrollToTop"
+        v-show="showBackToTop"
+      >
+        ↑
+      </button>
     </div>
 </template>
 
 <style>
-
-h1 {
-  font-family: "MyFont", Verdana, sans-serif;
-  letter-spacing: 2px;
-  font-size: 28px;
-  margin: 0px;
-  text-align: center;
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
 }
 
-h2, h3, h4, h5, h6 {
-  font-family: "MyFont", Verdana, sans-serif;
-  letter-spacing: 2px;
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+  background: linear-gradient(135deg, #f5f3ff 0%, #ede9fe 100%);
+  line-height: 1.6;
+  color: #4c4464;
+  font-size: 15px;
 }
 
-.el-header {
-  padding: 0px;
+#app {
+  min-height: 100vh;
+  padding: 20px;
 }
 
-.el-footer {
-  padding: 0px;
+h2 {
+  color: #3b2c5f;
+  font-size: 1.8em;
+  margin-bottom: 20px;
+  font-weight: 700;
+  position: relative;
+  padding-bottom: 8px;
 }
 
-p, li {
-  font-size: 16px;
-  line-height: 1.75rem;
+h2::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 50px;
+  height: 3px;
+  background: #a78bfa;
+  border-radius: 2px;
 }
 
-code {
-  font-family: 'Consolas', monospace;
-  border-radius: 5px;
-  padding: 2px 5px;
-  background: #f2f2f2;
-  color: black;
-}
-
-pre {
-  border-radius: 5px;
-  padding: 10px;
-  background: #f2f2f2;
-  line-height: 1.4rem;
-}
-
-pre:not(pre[id=bibtex]) {
-  overflow-x: auto;
-}
-
-pre code {
-  font-size: 16px;
-  color: black;
-  border: none;
-  padding: 0px;
-}
-
-blockquote {
-  border-left: 5px solid #bcbcbc;
-  padding: 10px 20px 10px 20px;
-  margin: 0px;
-  background: #f6f6f6;
-}
-
-blockquote > p {
-  margin-block-start: 0.5em;
-  margin-block-end: 0.5em;
-}
-
-/* 链接颜色装饰 */
 a {
-  color: #3273dc;
+  color: #a78bfa;
   text-decoration: none;
+  transition: all 0.3s ease;
 }
 
-/* 鼠标焦点悬浮在链接上的颜色装饰 */
 a:hover {
-  color: #848484;
-  border-bottom: dotted;
+  color: #8b5cf6;
 }
 
-p > img {
-  width: 80%;
-  display: block;
-  margin: 0 auto;
-  border-radius: 10px;
-  box-shadow: 1px 1px 4px 1px #afafaf;
+html {
+  scroll-behavior: smooth;
 }
-
-table {
-  border-collapse: collapse;
-  width: max-content;
-  max-width: 100%;
-  margin: 0 auto;
-  display:block;
-  overflow-x:auto;
-}
-
-thead {
-  border-bottom-width: 1px;
-  border-top-width: 2px;
-  border-left-width: 0px;
-  border-right-width: 0px;
-  border-style: solid;
-  border-color: rgb(0 0 0);
-}
-
-tbody tr:last-child {
-  border-bottom-width: 2px;
-  border-top-width: 0px;
-  border-left-width: 0px;
-  border-right-width: 0px;
-  border-style: solid;
-  border-color: rgb(0 0 0);
-}
-
-th, td {
-    padding-left: 1rem;
-    padding-right: 1rem;
-}
-
-.katex-display {
-  overflow-x: auto;
-  overflow-y: hidden;
-}
-
 </style>

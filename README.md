@@ -1,167 +1,139 @@
-# academic-project-page-template-vue
+# Minglei Shi - Personal Homepage
 
-![img](https://github.com/user-attachments/assets/0b6084a8-ad9c-4a1b-81b2-1f9591c7eabb)
+This is the personal academic homepage of Minglei Shi (史明磊), built with Vue.js.
 
-> This project is in development, and welcome any suggestions.
+## About
 
-This Vue-based repository is developed for an academic paper page template. It enables researchers to promote papers conveniently and intuitively. 
+I am a first-year Ph.D student in the Department of Automation at Tsinghua University, advised by Prof. Jiwen Lu and Prof. Jie Zhou. My research focuses on world models and multi-modal generative models.
 
-Now it support:
-  - Icons of paper logo, author and affiliation
-  - Markdown (using `.MDX` file)
-  - Carousel
-  - Video (local, bilibili iframe, youtube iframe)
-  - ECharts
-  - Math LaTex Formula
-  - 3D and 3DGS model
-  - Other components used to visualize model results
-  - One-click copying of BibTeX
-  - Comment area
-  - ...
+## Features
 
-**Usage Example**
+- **Profile Section**: Introduction and contact information
+- **News**: Latest updates and announcements
+- **Publications**: Academic papers with links to project pages, arXiv, and code
+- **Honors & Awards**: Scholarships and achievements
+- **Miscellaneous**: Personal interests and activities
 
-- https://junyaohu.github.io/academic-project-page-template-vue/
-- https://longxuanx.github.io/CDFormer/
-- https://ydove0324.github.io/Imaginarium/
-- https://shailab-ipec.github.io/openfly/
-- https://lstriving.github.io/SG-Mamba/
-- https://cblxg.github.io/
-- https://dajiebi.github.io/3D-Planner.github.io/
-- https://freaky1122.github.io/weightless/
-- https://jimm0011.github.io/PTTA-proj/
-- https://shoutaosun.github.io/SAFE_display/
-- https://ivyyy77.github.io/test2/
-- https://shizw695.github.io/L2RSI/
-- https://lakoj.github.io/denoising/
-- https://sepermetric.github.io/
-- https://auraluxmuse.github.io/
-- https://yyyyyxie.github.io/textflux-site/
-- https://bolixinyu.github.io/CCA-Attention-Page/
-- https://wanghaowen19.github.io/AeroBrain/
-- https://eavianwoo.github.io/singsPage/
-- https://bolixinyu.github.io/FDVS/
-- https://jimm0011.github.io/MEKD-proj/
-- https://emotion-director.github.io/
-- https://koorye.github.io/proj/Inspire/
-- https://koorye.github.io/proj/PCD/
-- More ...
+## Technologies Used
 
-**Deployment Tutotial Video**: https://www.bilibili.com/video/BV1oUrfYzEqZ
+- Vue 3
+- Vite
+- Element Plus
+- Modern CSS with gradient backgrounds and smooth animations
 
-## Installation
+## Quick Start
 
-**1. Github: Create a new repository**
+### 1. Install Dependencies
 
-Click `Create a new repository` to create a new copied repository based on this template for your site
-
-![image](https://github.com/user-attachments/assets/e828d5bf-1269-4602-b2ca-c7d20b9c7fe1)
-
-- if your repo name is `yourname.github.io`, your site will be on `yourname.github.io`
-- if your repo name is `xxx`, your site will be on `yourname.github.io/xxx`
-
-![image](https://github.com/user-attachments/assets/38e7f97f-2fc9-446e-bdf2-53f1691b9f71)
-
-Reference: https://docs.github.com/en/pages/getting-started-with-github-pages/creating-a-github-pages-site#creating-a-repository-for-your-site
-
-**2. Github: Edit vite config**
-
-in file `vite.config.js`, you should edit the `base` to your repo name xxx
-
-- if your repo name is `yourname.github.io`, set `base:'/',`
-- if your repo name is `xxx`, set `base:'/xxx',`
-
-```
-base:'/xxx',
+```bash
+npm install
 ```
 
-> This step is just so that you can intuitively understand that the website can work normally in your repository, and you can also make modifications manually in the following steps. 
+### 2. Add Your Images
 
-**3. Github: Publish**
+Add the following images to `/public/images/`:
+- `sml.jpg` - Your profile photo
+- `diffmoe.png` - DiffMoE project thumbnail
+- `flowturbo.png` - FlowTurbo project thumbnail
+- `nmi25.png` - AdaptiveNN project thumbnail
+- `voidage-correction.png` - Voidage correction project thumbnail
 
-Choose `gh-pages` branch to show your website on github, then you will see your website on `xxx.github.io` or `yourname.github.io/xxx`
+See `/public/images/README.md` for detailed specifications.
 
-![image](https://github.com/user-attachments/assets/c0d7198f-6254-48e7-bc23-924ce065eb53)
+### 3. Run Development Server
 
-Reference: https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site#publishing-from-a-branch
-
-**4. Local PC: Prepare Vue environment**
- - install nodejs: (https://nodejs.org/zh-cn)
- - install vue: `npm create vue@latest` (https://cn.vuejs.org/guide/quick-start.html)
-  
-**5. Local PC: `Git clone` your new repo xxx**
-
-**6. Local PC: install dependencies**
-
-`npm i` to install necessary vue dependencies 
-
-**7. Local PC: Edit and preview your website**
-
-`npm run dev` to preview your website on your local pc, edit by yourself until you feel nice
-
-**8. Local PC: `git push`**
-
-`git push` to your copied repo, then .github/workflows will do the Github action to generate `gh-pages` branch automatically, you can wait a minute, `xxx.github.io` or `yourname.github.io/xxx` will be updated automatically.
-
-**9. After the first deployment**
-
-If you want to update your website again, you can edit your website locally and git push to your repo, `gh-pages` branch and the website will be both updated automatically soon.
-
-## How to edit this template?
-
-- Edit the content `<scripts>` in `.vue`, I have wrote some useful comments.
-
-For example, you can change the original content to your own info (like paper's tile, logo, your name, your address, and the guidance buttons of your other materials) in `src/components/sections/Title.vue`
-
-```
-const logo = ''
-const title = ''
-const title_color = ''
-const title_supp = ''
-const title_supp_color = ''
-const btn_color = ''
-const authors = [
-  {
-    name: "",
-    icon: "",
-    homepage: "",
-    address_flag: ""
-  },
-  ...
-]
-
-const addresses = [
-  {
-    address_flag: "",
-    name: "",
-    icon: "",
-    homepage: ""
-  },
-  ...
-]
-
-const news = ""
-
-const emphases = [
-  "",
-  ...
-]
-
-const buttons = [
-  {
-    disabled: ,
-    name: "",
-    component: ,
-  },
-   ...
-]
+```bash
+npm run dev
 ```
 
-- If you want to change the layout and use other components, you can read Element Plus Doc (https://element-plus.org/zh-CN/component/overview.html).
+The site will be available at `http://localhost:5173`
 
-## How to deploy your own comment area?
+### 4. Build for Production
 
-> Twikoo is divided into two parts: cloud functions and front-end. To integrate Twikoo on your website, you need to deploy both cloud functions and front-end at the same time. Please pay attention to keeping the two versions consistent when deploying.
+```bash
+npm run build
+```
+
+### 5. Preview Production Build
+
+```bash
+npm run preview
+```
+
+## Customization
+
+### Update Personal Information
+
+Edit the following Vue components in `/src/components/sections/`:
+
+- **Profile.vue** - Update your bio, contact information, and links
+- **News.vue** - Add or modify news items
+- **Publications.vue** - Update your publications list
+- **Awards.vue** - Modify scholarships and awards
+- **Miscellaneous.vue** - Update interests and activities
+
+### Navigation
+
+The navigation menu is automatically generated based on sections in `Main.vue`. To add or remove sections:
+
+1. Edit the `navItems` array in `/src/components/Main.vue`
+2. Add or remove corresponding section components
+
+### Styling
+
+Global styles are in `/src/App.vue`. Component-specific styles are scoped within each component.
+
+## Deployment to GitHub Pages
+
+### 1. Update vite.config.js
+
+Set the `base` option to match your repository:
+
+```javascript
+// If repo name is username.github.io
+base: '/',
+
+// If repo name is something else (e.g., 'page')
+base: '/page/',
+```
+
+### 2. Build and Deploy
+
+```bash
+npm run build
+```
+
+Then push the `dist` folder to the `gh-pages` branch, or use a GitHub Action for automatic deployment.
+
+### 3. Configure GitHub Pages
+
+In your repository settings, set GitHub Pages to use the `gh-pages` branch.
+
+## Project Structure
+
+```
+personal_page/
+├── public/
+│   └── images/          # Image assets
+├── src/
+│   ├── components/
+│   │   ├── sections/    # Page sections (Profile, News, etc.)
+│   │   └── Main.vue     # Main layout component
+│   ├── App.vue          # Root component with global styles
+│   └── main.js          # Application entry point
+├── index.html           # HTML template
+├── package.json         # Dependencies
+└── vite.config.js       # Vite configuration
+```
+
+## Contact
+
+- Email: sml25@mails.tsinghua.edu.cn
+- GitHub: [shiml20](https://github.com/shiml20/)
+
+## License
+
+This project is based on the [academic-project-page-template-vue](https://github.com/junyaohu/academic-project-page-template-vue) template.
 
 There we have deploy the front-end for you, you should only build your own cloud functions.
 
