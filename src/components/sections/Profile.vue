@@ -3,13 +3,16 @@
     <div class="profile-content">
       <div class="profile-text">
         <h1 class="name">Minglei Shi 史明磊</h1>
+        <h1 class="title">Ph.D @ Tsinghua University</h1>
         <p class="bio">
           I am a first-year Ph.D student in the Department of Automation at Tsinghua University, advised by Prof. Jiwen Lu and Prof. Jie Zhou.
           I finished my bachelor's degree in Automation at Tsinghua University in 2025.
-          My current research focuses on world models and multi-modal generative models. I'm also building a startup focus on artificial intelligence applications.
+        </p>
+        <p class="research-focus">
+          My current research focuses on <strong>multi-modal generative models</strong>. I'm also building a startup focus on <strong>artificial intelligence applications</strong>.
         </p>
         <p class="contact-note">
-          Feel free to reach out to me at 📧 <a href="mailto:sml25@mails.tsinghua.edu.cn">sml25@mails.tsinghua.edu.cn</a> for any collaboration opportunities!
+          Feel free to reach out to me at 📧 <a href="mailto:sml25@mails.tsinghua.edu.cn"><strong>sml25@mails.tsinghua.edu.cn</strong></a> for any collaboration opportunities!
         </p>
         <div class="contact-links">
           <span class="contact-item">
@@ -19,7 +22,7 @@
           <span class="separator">/</span>
           <span class="contact-item">
             Github
-            <span class="contact-tooltip">https://github.com/shiml20/</span>
+            <span class="contact-tooltip">https://github.com/shiml20</span>
           </span>
           <span class="separator">/</span>
           <span class="contact-item">
@@ -47,6 +50,15 @@ export default {
 </script>
 
 <style scoped>
+.title {
+  font-family: 'Georgia', 'Palatino', 'Times New Roman', serif;
+  color: var(--text-primary);
+  font-weight: 300;
+  font-size: 1em;
+  text-align: center;
+  margin-bottom: var(--spacing-lg);
+}
+
 .profile-container {
   background: rgba(255, 255, 255, 0.95);
   border-radius: var(--radius-xl);
@@ -66,6 +78,11 @@ export default {
 
 .profile-text {
   flex: 1;
+}
+
+.profile-text :deep(strong) {
+  color: var(--primary-color);
+  font-weight: 600;
 }
 
 /* 字体选择 */
@@ -95,10 +112,6 @@ export default {
   border-left-color: #a78bfa;
   padding-left: 16px;
 }
-
-
-
-
 
 .name {
   font-family: 'Georgia', 'Palatino', 'Times New Roman', serif;

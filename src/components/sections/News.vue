@@ -17,20 +17,24 @@ export default {
     return {
       newsItems: [
         {
+          date: '2025-10',
+          content: '🔥 AdaptiveNN is accepted to Nature Machine Intelligence 2025.'
+        },
+        {
           date: '2025-06',
-          content: 'Graduated from Tsinghua University.'
+          content: '🎓 Graduated from Tsinghua University with a bachelor\'s degree.'
         },
         {
           date: '2025-03',
-          content: 'DiffMoE is released. A nice academic journey with co-authors.'
+          content: '🚀 DiffMoE is released. A nice academic journey with co-authors.'
         },
         {
           date: '2024-09',
-          content: 'FlowTurbo is accepted to NeurIPS 2024. A nice academic journey with Wenliang Zhao.'
+          content: '⚡️ FlowTurbo is accepted to NeurIPS 2024. A nice academic journey with Wenliang Zhao.'
         },
         {
           date: '2024-06',
-          content: 'One Paper is accepted to Particuology. A memorable start with Zirui Xia and Quan Zou.'
+          content: '🔮 One Paper is accepted to Particuology. A memorable start with Zirui Xia and Quan Zou.'
         }
       ]
     }

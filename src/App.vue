@@ -47,8 +47,11 @@ export default {
         class="back-to-top" 
         @click="scrollToTop"
         v-show="showBackToTop"
+        aria-label="Back to top"
       >
-        ↑
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="18 15 12 9 6 15"></polyline>
+        </svg>
       </button>
     </div>
 </template>
@@ -106,4 +109,105 @@ a:hover {
 html {
   scroll-behavior: smooth;
 }
+
+/* 回到顶部按钮 */
+.back-to-top {
+  position: fixed;
+  right: 40px;
+  bottom: 40px;
+  width: 50px;
+  height: 50px;
+  border-radius: var(--radius-full);
+  background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-hover) 100%);
+  border: none;
+  color: #ffffff;
+  font-size: 24px;
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: var(--shadow-lg);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(20px);
+  backdrop-filter: blur(10px);
+}
+
+.back-to-top svg {
+  animation: bounce 2s infinite;
+}
+
+@keyframes bounce {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+.back-to-top[style*="display: block"],
+.back-to-top:not([style*="display: none"]) {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.back-to-top:hover {
+  background: linear-gradient(135deg, var(--primary-hover) 0%, var(--primary-color) 100%);
+  box-shadow: 0 8px 24px rgba(167, 139, 250, 0.4);
+  transform: translateY(-4px) scale(1.05);
+}
+
+.back-to-top:hover svg {
+  animation: none;
+  transform: translateY(-2px);
+}
+
+.back-to-top:active {
+  transform: translateY(-2px) scale(1);
+}
+
+.back-to-top::before {
+  content: 'Back to Top';
+  position: absolute;
+  right: 60px;
+  background: rgba(59, 44, 95, 0.95);
+  color: white;
+  padding: 8px 12px;
+  border-radius: var(--radius-sm);
+  font-size: 13px;
+  font-weight: 500;
+  white-space: nowrap;
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.3s ease;
+  pointer-events: none;
+  box-shadow: var(--shadow-md);
+}
+
+.back-to-top:hover::before {
+  opacity: 1;
+  visibility: visible;
+  right: 65px;
+}
+
+/* 移动端适配 */
+@media (max-width: 768px) {
+  .back-to-top {
+    right: 20px;
+    bottom: 20px;
+    width: 45px;
+    height: 45px;
+    font-size: 20px;
+  }
+  
+  .back-to-top::before {
+    display: none; /* 移动端隐藏文字提示 */
+  }
+}
+
 </style>

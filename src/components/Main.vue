@@ -5,6 +5,7 @@ import Publications from './sections/Publications.vue'
 import Experience from './sections/Experience.vue'
 import Awards from './sections/Awards.vue'
 import Miscellaneous from './sections/Miscellaneous.vue'
+import Photography from './sections/Photography.vue'
 
 export default {
   components: {
@@ -13,7 +14,8 @@ export default {
     Publications,
     Experience,
     Awards,
-    Miscellaneous
+    Miscellaneous,
+    Photography
   },
   data() {
     return {
@@ -24,6 +26,7 @@ export default {
         { label: 'Experience', href: '#experience' },
         { label: 'Honors & Awards', href: '#awards' },
         { label: 'Miscellaneous', href: '#misc' },
+        { label: 'Photography', href: '#photography' },
       ]
     }
   }
@@ -66,6 +69,9 @@ export default {
       <section id="misc" class="content-section">
         <Miscellaneous/>
       </section>
+      
+      <!-- 摄影作品独立模块 -->
+      <Photography/>
     </main>
   </div>
 </template>

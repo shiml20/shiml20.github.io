@@ -36,7 +36,7 @@ export default {
         },
         {
           title: '<strong>Zheng Weimin Scholarship</strong> (Top 2% in Dep. of Automation)',
-          date: '2024'
+          date: '2023'
         },
         {
           title: '<strong>Wang Dazhong Scholarship</strong> (Top 1 in Dep. of Automation of Tsinghua)',
@@ -48,6 +48,10 @@ export default {
         }
       ],
       otherAwards: [
+        {
+          title: 'Outstanding undergraduate graduate of Beijing',
+          date: '2025'
+        },
         {
           title: 'Outstanding Participant, Tsinghua Lin Feng Development Program',
           date: '2024'
@@ -64,10 +68,10 @@ export default {
           title: 'Excellent Design Award, Interdisciplinary Training Project',
           date: '2024'
         },
-        {
-          title: 'Outstanding Communist Party Member, Dept. of Automation',
-          date: '2024'
-        },
+        // {
+        //   title: 'Outstanding Communist Party Member, Dept. of Automation',
+        //   date: '2024'
+        // },
         {
           title: 'Person of the Year, Dept. of Automation',
           date: '2023'
