@@ -45,15 +45,11 @@ export default {
         {
           title: '<strong>Outstanding Comprehensive Scholarship</strong> (Top 5% in Dep. of Automation of Tsinghua)',
           date: '2022'
-        },
-        {
-          title: '<strong>Love Reading Scholarship</strong>',
-          date: '2021'
         }
       ],
       otherAwards: [
         {
-          title: 'Outstanding Participant, Tsinghua LinFeng Development Program',
+          title: 'Outstanding Participant, Tsinghua Lin Feng Development Program',
           date: '2024'
         },
         {
@@ -83,6 +79,14 @@ export default {
         {
           title: 'Gold Medal, Social Practice Program',
           date: '2023'
+        },
+        {
+          title: 'He Dongchang Scholarship',
+          date: '2021'
+        },
+        {
+          title: 'Love Reading Scholarship',
+          date: '2021'
         }
       ]
     }
@@ -96,12 +100,12 @@ export default {
 }
 
 h2 {
-  color: #3b2c5f;
-  font-size: 1.8em;
-  margin-bottom: 20px;
+  color: var(--text-primary);
+  font-size: var(--h2-size);
+  margin-bottom: var(--spacing-lg);
   font-weight: 700;
   position: relative;
-  padding-bottom: 8px;
+  padding-bottom: var(--spacing-xs);
 }
 
 h2::after {
@@ -111,34 +115,34 @@ h2::after {
   left: 0;
   width: 50px;
   height: 3px;
-  background: #a78bfa;
+  background: var(--primary-color);
   border-radius: 2px;
 }
 
 .card {
-  background: #ffffff;
-  border-radius: 12px;
+  background: var(--bg-card);
+  border-radius: var(--radius-lg);
   padding: 22px;
-  margin: 18px 0;
-  box-shadow: 0 2px 8px rgba(167, 139, 250, 0.12);
+  margin: var(--spacing-lg) 0;
+  box-shadow: var(--shadow-sm);
   transition: all 0.3s ease;
-  border: 1px solid #ede9fe;
+  border: 1px solid var(--border-medium);
 }
 
 .card:hover {
-  box-shadow: 0 8px 20px rgba(167, 139, 250, 0.2);
+  box-shadow: var(--shadow-lg);
   transform: translateY(-3px);
-  border-color: #a78bfa;
+  border-color: var(--border-active);
 }
 
 h3 {
   margin-top: 0;
-  margin-bottom: 18px;
-  color: #3b2c5f;
-  font-size: 1.25em;
+  margin-bottom: var(--spacing-lg);
+  color: var(--text-primary);
+  font-size: var(--h3-size);
   font-weight: 600;
-  padding-bottom: 8px;
-  border-bottom: 2px solid #a78bfa;
+  padding-bottom: var(--spacing-xs);
+  border-bottom: 2px solid var(--primary-color);
 }
 
 .award-item {
@@ -147,14 +151,14 @@ h3 {
   align-items: baseline;
   margin: 10px 0;
   padding: 10px 0;
-  border-bottom: 1px solid #ede9fe;
+  border-bottom: 1px solid var(--border-medium);
   transition: all 0.3s ease;
-  font-size: 14px;
+  font-size: var(--text-base);
 }
 
 .award-item:hover {
-  padding-left: 8px;
-  border-left: 3px solid #a78bfa;
+  padding-left: var(--spacing-xs);
+  border-left: 3px solid var(--primary-color);
 }
 
 .award-item:last-child {
@@ -164,31 +168,31 @@ h3 {
 .award-title {
   flex: 1;
   font-weight: 500;
-  color: #4c4464;
+  color: var(--text-body);
   transition: color 0.3s ease;
 }
 
 .award-item:hover .award-title {
-  color: #3b2c5f;
+  color: var(--text-primary);
 }
 
 .award-title :deep(strong) {
-  color: #a78bfa;
+  color: var(--primary-color);
   font-weight: 600;
 }
 
 .award-date {
   flex-shrink: 0;
-  margin-left: 18px;
-  color: #6b5c7a;
+  margin-left: var(--spacing-lg);
+  color: var(--text-secondary);
   font-style: italic;
   font-weight: 600;
   white-space: nowrap;
   transition: color 0.3s ease;
-  font-size: 14px;
+  font-size: var(--text-base);
 }
 
 .award-item:hover .award-date {
-  color: #a78bfa;
+  color: var(--primary-color);
 }
 </style>

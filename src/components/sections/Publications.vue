@@ -92,12 +92,12 @@ export default {
 }
 
 h2 {
-  color: #3b2c5f;
-  font-size: 1.8em;
-  margin-bottom: 20px;
+  color: var(--text-primary);
+  font-size: var(--h2-size);
+  margin-bottom: var(--spacing-lg);
   font-weight: 700;
   position: relative;
-  padding-bottom: 8px;
+  padding-bottom: var(--spacing-xs);
 }
 
 h2::after {
@@ -107,33 +107,33 @@ h2::after {
   left: 0;
   width: 50px;
   height: 3px;
-  background: #a78bfa;
+  background: var(--primary-color);
   border-radius: 2px;
 }
 
 .equal-contribution {
-  color: #4c4464;
+  color: var(--text-body);
   margin-bottom: 25px;
   font-style: italic;
-  font-size: 14px;
+  font-size: var(--text-base);
 }
 
 .publication-item {
   display: flex;
-  gap: 20px;
+  gap: var(--spacing-lg);
   margin-bottom: 30px;
   padding: 22px;
-  background: #ffffff;
-  border-radius: 12px;
-  box-shadow: 0 2px 8px rgba(167, 139, 250, 0.12);
+  background: var(--bg-card);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
   transition: all 0.3s ease;
-  border: 1px solid #ede9fe;
+  border: 1px solid var(--border-medium);
 }
 
 .publication-item:hover {
-  box-shadow: 0 8px 20px rgba(167, 139, 250, 0.2);
+  box-shadow: var(--shadow-lg);
   transform: translateY(-3px);
-  border-color: #a78bfa;
+  border-color: var(--border-active);
 }
 
 .pub-image {
@@ -143,14 +143,14 @@ h2::after {
 
 .pub-image img {
   width: 100%;
-  border-radius: 8px;
-  box-shadow: 0 2px 8px rgba(167, 139, 250, 0.15);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
   transition: all 0.3s ease;
 }
 
 .pub-image img:hover {
   transform: scale(1.05);
-  box-shadow: 0 8px 20px rgba(167, 139, 250, 0.25);
+  box-shadow: var(--shadow-md);
 }
 
 .pub-details {
@@ -160,34 +160,34 @@ h2::after {
 .pub-title {
   font-size: 1.1em;
   font-weight: 600;
-  color: #3b2c5f;
+  color: var(--text-primary);
   text-decoration: none;
   transition: color 0.3s ease;
   display: block;
-  margin-bottom: 8px;
+  margin-bottom: var(--spacing-xs);
 }
 
 .pub-title:hover {
-  color: #a78bfa;
+  color: var(--primary-color);
 }
 
 .pub-authors {
-  color: #4c4464;
+  color: var(--text-body);
   line-height: 1.6;
   margin-bottom: 5px;
-  font-size: 14px;
+  font-size: var(--text-base);
 }
 
 .pub-authors :deep(strong) {
-  color: #a78bfa;
+  color: var(--primary-color);
   font-weight: 600;
 }
 
 .pub-venue {
-  color: #6b5c7a;
+  color: var(--text-secondary);
   font-style: italic;
-  margin-bottom: 8px;
-  font-size: 14px;
+  margin-bottom: var(--spacing-xs);
+  font-size: var(--text-base);
 }
 
 .pub-links {
@@ -195,20 +195,20 @@ h2::after {
 }
 
 .pub-link {
-  color: #a78bfa;
+  color: var(--primary-color);
   text-decoration: none;
-  margin-right: 12px;
+  margin-right: var(--spacing-sm);
   transition: color 0.3s ease;
-  font-size: 14px;
+  font-size: var(--text-base);
 }
 
 .pub-link:hover {
-  color: #8b5cf6;
+  color: var(--primary-hover);
 }
 
 .pub-link::before {
   content: '/ ';
-  color: #6b5c7a;
+  color: var(--text-secondary);
   margin-right: 4px;
 }
 
@@ -218,9 +218,9 @@ h2::after {
 }
 
 .pub-description {
-  color: #4c4464;
+  color: var(--text-body);
   line-height: 1.7;
-  font-size: 14px;
+  font-size: var(--text-base);
 }
 
 @media (max-width: 768px) {

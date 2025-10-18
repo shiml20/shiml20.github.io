@@ -44,12 +44,12 @@ export default {
 }
 
 h2 {
-  color: #3b2c5f;
-  font-size: 1.8em;
-  margin-bottom: 20px;
+  color: var(--text-primary);
+  font-size: var(--h2-size);
+  margin-bottom: var(--spacing-lg);
   font-weight: 700;
   position: relative;
-  padding-bottom: 8px;
+  padding-bottom: var(--spacing-xs);
 }
 
 h2::after {
@@ -59,52 +59,52 @@ h2::after {
   left: 0;
   width: 50px;
   height: 3px;
-  background: #a78bfa;
+  background: var(--primary-color);
   border-radius: 2px;
 }
 
 .card {
-  background: #ffffff;
-  border-radius: 12px;
+  background: var(--bg-card);
+  border-radius: var(--radius-lg);
   padding: 22px;
-  box-shadow: 0 2px 8px rgba(167, 139, 250, 0.12);
+  box-shadow: var(--shadow-sm);
   transition: all 0.3s ease;
-  border: 1px solid #ede9fe;
+  border: 1px solid var(--border-medium);
 }
 
 .card:hover {
-  box-shadow: 0 8px 20px rgba(167, 139, 250, 0.2);
+  box-shadow: var(--shadow-lg);
   transform: translateY(-3px);
-  border-color: #a78bfa;
+  border-color: var(--border-active);
 }
 
 .news-item {
   display: flex;
-  margin: 8px 0;
-  padding: 8px;
-  border-radius: 6px;
+  margin: var(--spacing-xs) 0;
+  padding: var(--spacing-xs);
+  border-radius: var(--radius-sm);
   transition: all 0.3s ease;
-  font-size: 14px;
+  font-size: var(--text-base);
 }
 
 .news-item:hover {
-  background: rgba(167, 139, 250, 0.08);
+  background: var(--bg-hover);
   transform: translateX(5px);
 }
 
 .news-date {
   flex-shrink: 0;
   font-weight: 700;
-  color: #a78bfa;
-  margin-right: 12px;
+  color: var(--primary-color);
+  margin-right: var(--spacing-sm);
   min-width: 75px;
-  font-size: 14px;
+  font-size: var(--text-base);
 }
 
 .news-content {
   flex: 1;
-  color: #4c4464;
+  color: var(--text-body);
   line-height: 1.6;
-  font-size: 14px;
+  font-size: var(--text-base);
 }
 </style>

@@ -1,0 +1,98 @@
+/* 主题颜色配置文件 */
+:root {
+  /* 主色调 - 淡紫色系 */
+  --primary-color: #8f75d7;
+  --primary-hover: #8b5cf6;
+  --primary-light: #c4b5fd;
+  
+  /* 背景色 */
+  --bg-gradient-start: #f5f3ff;
+  --bg-gradient-end: #ede9fe;
+  --bg-card: #ffffff;
+  --bg-hover: rgba(167, 139, 250, 0.08);
+  
+  /* 边框色 */
+  --border-light: #f3f0ff;
+  --border-medium: #ede9fe;
+  --border-active: #a78bfa;
+  
+  /* 文字颜色 */
+  --text-primary: #3b2c5f;    /* 深紫色 - 标题 */
+  --text-body: #4c4464;        /* 紫灰色 - 正文 */
+  --text-secondary: #6b5c7a;   /* 灰紫色 - 次要文字 */
+  --text-muted: #9ca3af;       /* 灰色 - 辅助文字 */
+  
+  /* 阴影 */
+  --shadow-sm: 0 2px 8px rgba(167, 139, 250, 0.12);
+  --shadow-md: 0 4px 12px rgba(167, 139, 250, 0.15);
+  --shadow-lg: 0 8px 20px rgba(167, 139, 250, 0.2);
+  --shadow-xl: 0 12px 30px rgba(167, 139, 250, 0.25);
+  
+  /* 字体大小 */
+  --text-xs: 12px;
+  --text-sm: 13px;
+  --text-base: 14px;
+  --text-md: 15px;
+  --text-lg: 16px;
+  --text-xl: 18px;
+  
+  /* 标题大小 */
+  --h1-size: 1.7em;
+  --h2-size: 1.8em;
+  --h3-size: 1.25em;
+  
+  /* 间距 */
+  --spacing-xs: 8px;
+  --spacing-sm: 12px;
+  --spacing-md: 16px;
+  --spacing-lg: 20px;
+  --spacing-xl: 24px;
+  
+  /* 圆角 */
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 20px;
+  --radius-full: 50%;
+}
+
+/* 如果要切换到其他主题，只需修改这些变量值即可 */
+
+/* 示例：蓝色主题 */
+/*
+:root {
+  --primary-color: #3b82f6;
+  --primary-hover: #2563eb;
+  --bg-gradient-start: #eff6ff;
+  --bg-gradient-end: #dbeafe;
+  --text-primary: #1e40af;
+  --text-body: #475569;
+  --text-secondary: #64748b;
+}
+*/
+
+/* 示例：绿色主题 */
+/*
+:root {
+  --primary-color: #10b981;
+  --primary-hover: #059669;
+  --bg-gradient-start: #f0fdf4;
+  --bg-gradient-end: #dcfce7;
+  --text-primary: #065f46;
+  --text-body: #475569;
+  --text-secondary: #64748b;
+}
+*/
+
+/* 示例：粉色主题 */
+/*
+:root {
+  --primary-color: #ec4899;
+  --primary-hover: #db2777;
+  --bg-gradient-start: #fdf2f8;
+  --bg-gradient-end: #fce7f3;
+  --text-primary: #9f1239;
+  --text-body: #475569;
+  --text-secondary: #64748b;
+}
+*/

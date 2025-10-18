@@ -2,6 +2,7 @@
 import Profile from './sections/Profile.vue'
 import News from './sections/News.vue'
 import Publications from './sections/Publications.vue'
+import Experience from './sections/Experience.vue'
 import Awards from './sections/Awards.vue'
 import Miscellaneous from './sections/Miscellaneous.vue'
 
@@ -10,6 +11,7 @@ export default {
     Profile,
     News,
     Publications,
+    Experience,
     Awards,
     Miscellaneous
   },
@@ -19,6 +21,7 @@ export default {
         { label: 'About', href: '#profile' },
         { label: 'News', href: '#news' },
         { label: 'Publications', href: '#publications' },
+        { label: 'Experience', href: '#experience' },
         { label: 'Honors & Awards', href: '#awards' },
         { label: 'Miscellaneous', href: '#misc' },
       ]
@@ -50,6 +53,10 @@ export default {
 
       <section id="publications" class="content-section">
         <Publications/>
+      </section>
+      
+      <section id="experience" class="content-section">
+        <Experience/>
       </section>
       
       <section id="awards" class="content-section">
@@ -117,7 +124,7 @@ export default {
 }
 
 .side-nav li a:hover {
-  color: #0969da;
+  color: #8c2abd;
   background: #f6f8fa;
   text-decoration: none;
 }

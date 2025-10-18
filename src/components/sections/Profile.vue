@@ -49,8 +49,8 @@ export default {
 <style scoped>
 .profile-container {
   background: rgba(255, 255, 255, 0.95);
-  border-radius: 20px;
-  box-shadow: 0 10px 40px rgba(167, 139, 250, 0.15);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-md);
   backdrop-filter: blur(10px);
   padding: 35px;
   max-width: 800px;
@@ -68,44 +68,78 @@ export default {
   flex: 1;
 }
 
-.name {
-  color: #3b2c5f;
-  font-weight: 700;
-  font-size: 1.7em;
-  text-align: center;
+/* 字体选择 */
+
+/* 优雅衬线 */
+/* .profile-text p {
+  font-family: 'Georgia', 'Palatino', 'Times New Roman', serif;
+  color: #4c4464;
+  line-height: 1.8;
   margin-bottom: 18px;
+  font-size: 15px;
+  letter-spacing: 0.3px;
+} */
+
+/* 现代无衬线 */
+.profile-text p {
+  color: #4c4464;
+  line-height: 1.8;
+  margin-bottom: 24px;
+  font-size: 15px;
+  padding-left: 12px;
+  border-left: 3px solid #e9d5ff;
+  transition: all 0.3s ease;
+}
+
+.profile-text p:hover {
+  border-left-color: #a78bfa;
+  padding-left: 16px;
+}
+
+
+
+
+
+.name {
+  font-family: 'Georgia', 'Palatino', 'Times New Roman', serif;
+  color: var(--text-primary);
+  font-weight: 700;
+  font-size: 2em;
+  text-align: center;
+  /* margin-top: 20px; */
+  margin-bottom: var(--spacing-lg);
 }
 
 .profile-text p {
-  color: #4c4464;
+  color: var(--text-body);
   line-height: 1.7;
-  margin-bottom: 18px;
-  font-size: 15px;
+  margin-bottom: var(--spacing-lg);
+  font-size: var(--text-md);
 }
 
 .contact-links {
   text-align: center;
-  margin-top: 18px;
-  font-size: 14px;
+  margin-top: var(--spacing-lg);
+  font-size: var(--text-base);
 }
 
 .separator {
-  color: #6b5c7a;
-  margin: 0 8px;
+  color: var(--text-secondary);
+  margin: 0 var(--spacing-xs);
 }
 
 .contact-item {
-  color: #4c4464;
+  color: var(--text-body);
   cursor: pointer;
   transition: color 0.3s ease;
   position: relative;
   display: inline-block;
-  padding: 4px 8px;
+  padding: 4px var(--spacing-xs);
   font-weight: 500;
 }
 
 .contact-item:hover {
-  color: #a78bfa;
+  color: var(--primary-color);
 }
 
 .contact-tooltip {
@@ -117,14 +151,14 @@ export default {
   transform: translateX(-50%);
   background: rgba(59, 44, 95, 0.95);
   color: white;
-  padding: 6px 12px;
-  border-radius: 6px;
-  font-size: 12px;
+  padding: 6px var(--spacing-sm);
+  border-radius: var(--radius-sm);
+  font-size: var(--text-xs);
   white-space: nowrap;
   transition: opacity 0.3s ease;
-  margin-top: 8px;
+  margin-top: var(--spacing-xs);
   z-index: 1000;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  box-shadow: var(--shadow-md);
 }
 
 .contact-tooltip::before {
@@ -149,14 +183,14 @@ export default {
 
 .profile-image img {
   width: 100%;
-  border-radius: 50%;
-  box-shadow: 0 8px 20px rgba(167, 139, 250, 0.3);
+  border-radius: var(--radius-full);
+  box-shadow: var(--shadow-lg);
   transition: all 0.4s ease;
 }
 
 .profile-image img:hover {
   transform: scale(1.05) rotate(2deg);
-  box-shadow: 0 12px 30px rgba(167, 139, 250, 0.5);
+  box-shadow: var(--shadow-xl);
 }
 
 @media (max-width: 768px) {

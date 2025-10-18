@@ -62,24 +62,24 @@ export default {
 
 body {
   font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
-  background: linear-gradient(135deg, #f5f3ff 0%, #ede9fe 100%);
+  background: linear-gradient(135deg, var(--bg-gradient-start) 0%, var(--bg-gradient-end) 100%);
   line-height: 1.6;
-  color: #4c4464;
-  font-size: 15px;
+  color: var(--text-body);
+  font-size: var(--text-md);
 }
 
 #app {
   min-height: 100vh;
-  padding: 20px;
+  padding: var(--spacing-lg);
 }
 
 h2 {
-  color: #3b2c5f;
-  font-size: 1.8em;
-  margin-bottom: 20px;
+  color: var(--text-primary);
+  font-size: var(--h2-size);
+  margin-bottom: var(--spacing-lg);
   font-weight: 700;
   position: relative;
-  padding-bottom: 8px;
+  padding-bottom: var(--spacing-xs);
 }
 
 h2::after {
@@ -89,18 +89,18 @@ h2::after {
   left: 0;
   width: 50px;
   height: 3px;
-  background: #a78bfa;
+  background: var(--primary-color);
   border-radius: 2px;
 }
 
 a {
-  color: #a78bfa;
+  color: var(--primary-color);
   text-decoration: none;
   transition: all 0.3s ease;
 }
 
 a:hover {
-  color: #8b5cf6;
+  color: var(--primary-hover);
 }
 
 html {
