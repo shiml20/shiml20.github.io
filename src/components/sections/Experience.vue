@@ -6,7 +6,7 @@
         <div class="experience-header">
           <div class="company-info">
             <h3 class="company-name">Kling Team, Kuaishou Technology</h3>
-            <p class="position">Intern</p>
+            <p class="position">Visual Generation Research Intern</p>
           </div>
           <div class="date-location">
             <span class="date">2024.07 - </span>
@@ -26,8 +26,8 @@
       <div class="experience-item">
         <div class="experience-header">
           <div class="company-info">
-            <h3 class="company-name">Policy Team, Zhuoshi Fund</h3>
-            <p class="position">Intern</p>
+            <h3 class="company-name">Strategy Team, Zhuoshi Fund</h3>
+            <p class="position">Strategy Research Intern</p>
           </div>
           <div class="date-location">
             <span class="date">2023.08 - 2023.10</span>

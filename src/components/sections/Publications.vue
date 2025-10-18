@@ -60,7 +60,7 @@ export default {
         {
           title: 'Emulating Human-like Adaptive Vision for Efficient and Flexible Machine Visual Perception',
           authors: 'Yulin Wang, Yang Yue, Yang Yue, Huanqian Wang, Haojun Jiang, Yizeng Han, Zanlin Ni, Yifan Pu, <strong>Minglei Shi</strong>, Rui Lu, Qisen Yang, Andrew Zhao, Zhuofan Xia, Shiji Song, Gao Huang',
-          venue: 'arXiv, 2025',
+          venue: 'Nature Machine Intelligence, 2025',
           image: './images/nmi25.png',
           projectPage: 'https://www.arxiv.org/abs/2509.15333',
           links: [
@@ -136,23 +136,6 @@ h2::after {
   border-color: var(--border-active);
 }
 
-.pub-image {
-  flex-shrink: 0;
-  width: 200px;
-}
-
-.pub-image img {
-  width: 100%;
-  border-radius: var(--radius-md);
-  box-shadow: var(--shadow-sm);
-  transition: all 0.3s ease;
-}
-
-.pub-image img:hover {
-  transform: scale(1.05);
-  box-shadow: var(--shadow-md);
-}
-
 .pub-details {
   flex: 1;
 }
@@ -223,7 +206,24 @@ h2::after {
   font-size: var(--text-base);
 }
 
-@media (max-width: 768px) {
+/* .pub-image {
+  flex-shrink: 0;
+  width: 200px;
+}
+
+.pub-image img {
+  width: 100%;
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+  transition: all 0.3s ease;
+} */
+
+/* .pub-image img:hover {
+  transform: scale(1.05);
+  box-shadow: var(--shadow-md);
+} */
+
+/* @media (max-width: 768px) {
   .publication-item {
     flex-direction: column;
   }
@@ -231,5 +231,38 @@ h2::after {
   .pub-image {
     width: 100%;
   }
+} */
+
+.pub-image {
+  flex-shrink: 0;
+  width: 220px; /* 16:9 比例的宽度 */
+  height: 180px; /* 16:9 比例的高度 (280 / 16 * 9) */
 }
+
+.pub-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: fill; /* 改为 fill，会拉伸变形填充 */
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+  transition: all 0.3s ease;
+}
+
+.pub-image img:hover {
+  transform: scale(1.05);
+  box-shadow: var(--shadow-md);
+}
+
+@media (max-width: 768px) {
+  .publication-item {
+    flex-direction: column;
+  }
+  
+  .pub-image {
+    width: 100%;
+    height: calc(100vw * 9 / 11); /* 移动端保持 16:9 比例 */
+    max-height: 400px; /* 设置最大高度避免太大 */
+  }
+}
+
 </style>
