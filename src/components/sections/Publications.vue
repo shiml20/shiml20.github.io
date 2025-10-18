@@ -35,7 +35,7 @@ export default {
           title: 'DiffMoE: Dynamic Token Selection for Scalable Diffusion Transformers',
           authors: '<strong>Minglei Shi*</strong>, Ziyang Yuan*, Haotian Yang, Xintao Wang, Mingwu Zheng, Xin Tao, Wenliang Zhao, Wenzhao Zheng, Jie Zhou, Jiwen Lu, Pengfei Wan, Di Zhang, Kun Gai',
           venue: 'arXiv, 2025',
-          image: '/images/diffmoe.png',
+          image: './images/diffmoe.png',
           projectPage: 'https://shiml20.github.io/DiffMoE/',
           links: [
             { text: 'project page', url: 'https://shiml20.github.io/DiffMoE/' },
@@ -48,7 +48,7 @@ export default {
           title: 'FlowTurbo: Towards Real-time Flow-Based Image Generation with Velocity Refiner',
           authors: 'Wenliang Zhao*, <strong>Minglei Shi*</strong>, Xumin Yu, Jie Zhou, Jiwen Lu',
           venue: 'NeurIPS, 2024',
-          image: '/images/flowturbo.png',
+          image: './images/flowturbo.png',
           projectPage: 'https://flowturbo.ivg-research.xyz/',
           links: [
             { text: 'project page', url: 'https://flowturbo.ivg-research.xyz/' },
@@ -61,7 +61,7 @@ export default {
           title: 'Emulating Human-like Adaptive Vision for Efficient and Flexible Machine Visual Perception',
           authors: 'Yulin Wang, Yang Yue, Yang Yue, Huanqian Wang, Haojun Jiang, Yizeng Han, Zanlin Ni, Yifan Pu, <strong>Minglei Shi</strong>, Rui Lu, Qisen Yang, Andrew Zhao, Zhuofan Xia, Shiji Song, Gao Huang',
           venue: 'arXiv, 2025',
-          image: '/images/nmi25.png',
+          image: './images/nmi25.png',
           projectPage: 'https://www.arxiv.org/abs/2509.15333',
           links: [
             { text: 'arXiv', url: 'https://www.arxiv.org/abs/2509.15333' },
@@ -73,7 +73,7 @@ export default {
           title: 'Voidage correction method for DEM study of 3D pebble flows in a bed of cycloidal base',
           authors: 'Zirui Xia, <strong>Minglei Shi</strong>, Quan Zou, Nan Gui, Xingtuan Yang, Jiyuan Tu, Shengyao Jiang',
           venue: 'Particuology, 2024',
-          image: '/images/voidage-correction.png',
+          image: './images/voidage-correction.png',
           projectPage: 'https://www.sciencedirect.com/science/article/abs/pii/S1674200124001111',
           links: [
             { text: 'ScienceDirect', url: 'https://www.sciencedirect.com/science/article/abs/pii/S1674200124001111' }
