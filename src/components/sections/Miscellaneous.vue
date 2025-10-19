@@ -78,4 +78,24 @@ h2::after {
   color: var(--primary-color);
   font-weight: 600;
 }
+
+@media (max-width: 768px) {
+  .card {
+    padding: var(--spacing-md);
+  }
+  
+  .card p {
+    font-size: var(--text-base);
+  }
+}
+
+@media (max-width: 480px) {
+  .card {
+    padding: var(--spacing-sm);
+  }
+  
+  .card p {
+    font-size: var(--text-sm);
+  }
+}
 </style>

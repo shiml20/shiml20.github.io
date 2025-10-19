@@ -199,4 +199,47 @@ h3 {
 .award-item:hover .award-date {
   color: var(--primary-color);
 }
+
+@media (max-width: 768px) {
+  .card {
+    padding: var(--spacing-md);
+  }
+  
+  .award-item {
+    flex-direction: column;
+    gap: 6px;
+    align-items: flex-start;
+  }
+  
+  .award-title {
+    font-size: var(--text-sm);
+  }
+  
+  .award-date {
+    margin-left: 0;
+    font-size: var(--text-xs);
+  }
+  
+  h3 {
+    font-size: var(--text-lg);
+  }
+}
+
+@media (max-width: 480px) {
+  .card {
+    padding: var(--spacing-sm);
+  }
+  
+  .award-title {
+    font-size: var(--text-xs);
+  }
+  
+  .award-date {
+    font-size: 0.7em;
+  }
+  
+  h3 {
+    font-size: var(--text-md);
+  }
+}
 </style>

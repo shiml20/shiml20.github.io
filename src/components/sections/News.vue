@@ -111,4 +111,36 @@ h2::after {
   line-height: 1.6;
   font-size: var(--text-base);
 }
+
+@media (max-width: 768px) {
+  .card {
+    padding: var(--spacing-md);
+  }
+  
+  .news-item {
+    flex-direction: column;
+    gap: 4px;
+  }
+  
+  .news-date {
+    min-width: auto;
+    font-size: var(--text-sm);
+    margin-bottom: 2px;
+  }
+  
+  .news-content {
+    font-size: var(--text-sm);
+  }
+}
+
+@media (max-width: 480px) {
+  .card {
+    padding: var(--spacing-sm);
+  }
+  
+  .news-date,
+  .news-content {
+    font-size: var(--text-xs);
+  }
+}
 </style>

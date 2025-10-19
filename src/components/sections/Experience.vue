@@ -216,5 +216,49 @@ h2::after {
     content: '·';
     margin-left: 8px;
   }
+  
+  .card {
+    padding: var(--spacing-lg) var(--spacing-md);
+  }
+  
+  .company-name {
+    font-size: var(--text-lg);
+  }
+  
+  .position {
+    font-size: var(--text-base);
+  }
+  
+  .date,
+  .location {
+    font-size: var(--text-sm);
+  }
+  
+  .responsibilities li {
+    font-size: var(--text-base);
+  }
+}
+
+@media (max-width: 480px) {
+  .card {
+    padding: var(--spacing-md) var(--spacing-sm);
+  }
+  
+  .company-name {
+    font-size: var(--text-md);
+  }
+  
+  .position {
+    font-size: var(--text-sm);
+  }
+  
+  .date,
+  .location {
+    font-size: var(--text-xs);
+  }
+  
+  .experience-item {
+    margin-bottom: var(--spacing-lg);
+  }
 }
 </style>

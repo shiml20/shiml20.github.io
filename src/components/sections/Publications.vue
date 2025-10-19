@@ -235,34 +235,78 @@ h2::after {
 
 .pub-image {
   flex-shrink: 0;
-  width: 220px; /* 16:9 比例的宽度 */
-  height: 180px; /* 16:9 比例的高度 (280 / 16 * 9) */
+  width: 280px;
+  aspect-ratio: 11 / 9;
+  overflow: hidden;
+  background: var(--bg-card);
 }
 
 .pub-image img {
   width: 100%;
   height: 100%;
-  object-fit: fill; /* 改为 fill，会拉伸变形填充 */
+  object-fit: contain;
   border-radius: var(--radius-md);
   box-shadow: var(--shadow-sm);
   transition: all 0.3s ease;
 }
 
 .pub-image img:hover {
-  transform: scale(1.05);
+  transform: scale(1.02);
   box-shadow: var(--shadow-md);
 }
 
-@media (max-width: 768px) {
-  .publication-item {
-    flex-direction: column;
-  }
-  
+/* 中等屏幕 (小笔记本、大平板) */
+@media (max-width: 1200px) {
   .pub-image {
-    width: 100%;
-    height: calc(100vw * 11 / 9); /* 移动端保持 16:9 比例 */
-    max-height: 300px; /* 设置最大高度避免太大 */
+    width: 240px;
   }
 }
 
+/* 平板竖屏 */
+@media (max-width: 992px) {
+  .pub-image {
+    width: 200px;
+  }
+}
+
+/* 手机横屏 / 小平板 */
+@media (max-width: 768px) {
+  .publication-item {
+    flex-direction: column;
+    padding: var(--spacing-md);
+  }
+  
+  .pub-image {
+    width: 70%;
+    max-width: 320px;
+    margin: 0 auto;
+  }
+  
+  .pub-title {
+    font-size: 1em;
+  }
+  
+  .pub-authors,
+  .pub-venue,
+  .pub-link,
+  .pub-description {
+    font-size: var(--text-sm);
+  }
+}
+
+/* 手机竖屏 */
+@media (max-width: 480px) {
+  .pub-image {
+    width: 75%;
+    max-width: 280px;
+  }
+  
+  .pub-title {
+    font-size: 0.95em;
+  }
+  
+  .publication-item {
+    padding: var(--spacing-sm);
+  }
+}
 </style>

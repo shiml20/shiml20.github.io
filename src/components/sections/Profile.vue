@@ -121,6 +121,8 @@ export default {
   text-align: center;
   /* margin-top: 20px; */
   margin-bottom: var(--spacing-lg);
+  word-break: keep-all;
+  overflow-wrap: normal;
 }
 
 .profile-text p {
@@ -214,6 +216,34 @@ export default {
   
   .profile-image {
     width: 180px;
+  }
+  
+  .name {
+    font-size: 1.8em;
+    text-align: center;
+  }
+  
+  .bio {
+    font-size: var(--text-base);
+    text-align: center;
+  }
+  
+  .contacts {
+    justify-content: center;
+  }
+}
+
+@media (max-width: 480px) {
+  .name {
+    font-size: 1.5em;
+  }
+  
+  .bio {
+    font-size: var(--text-sm);
+  }
+  
+  .profile-image {
+    width: 150px;
   }
 }
 </style>

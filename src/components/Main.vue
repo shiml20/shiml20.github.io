@@ -171,4 +171,40 @@ export default {
   }
 }
 
+@media (max-width: 768px) {
+  .main-layout {
+    padding: 20px 12px 48px;
+  }
+
+  .side-nav {
+    padding: 16px;
+  }
+
+  .content-section {
+    padding: 18px;
+  }
+  
+  .content-section h2 {
+    font-size: 1.5em;
+  }
+}
+
+@media (max-width: 480px) {
+  .main-layout {
+    padding: 16px 8px 40px;
+  }
+
+  .side-nav {
+    padding: 12px;
+  }
+
+  .content-section {
+    padding: 14px;
+  }
+  
+  .content-section h2 {
+    font-size: 1.3em;
+  }
+}
+
 </style>
