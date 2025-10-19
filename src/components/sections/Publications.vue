@@ -260,8 +260,8 @@ h2::after {
   
   .pub-image {
     width: 100%;
-    height: calc(100vw * 9 / 11); /* 移动端保持 16:9 比例 */
-    max-height: 400px; /* 设置最大高度避免太大 */
+    height: calc(100vw * 11 / 9); /* 移动端保持 16:9 比例 */
+    max-height: 300px; /* 设置最大高度避免太大 */
   }
 }
 
