@@ -4,7 +4,7 @@
     <div class="card">
       <div class="news-item" v-for="(item, index) in newsItems" :key="index">
         <span class="news-date">{{ item.date }}</span>
-        <span class="news-content">{{ item.content }}</span>
+        <span class="news-content" v-html="item.content"></span>
       </div>
     </div>
   </div>
@@ -16,6 +16,12 @@ export default {
   data() {
     return {
       newsItems: [
+        {
+          date: '2025-10',
+          // content: '🔥 SVG is released. I worked with [Haolin Wang](https://howlin-wang.github.io/).'
+          // content: '🔥 SVG is released. I worked with <a href="https://howlin-wang.github.io/" target="_blank" rel="noopener noreferrer">Haolin Wang</a>.'
+          content: '🔥 SVG is released. I worked with <a href="https://howlin-wang.github.io/" target="_blank" rel="noopener noreferrer">Haolin Wang</a> to make it happen.'
+        },
         {
           date: '2025-10',
           content: '🔥 AdaptiveNN is accepted to Nature Machine Intelligence 2025.'
@@ -112,6 +118,21 @@ h2::after {
   font-size: var(--text-base);
 }
 
+/* 链接样式 */
+.news-content :deep(a) {
+  color: var(--primary-color);
+  text-decoration: none;
+  font-weight: 500;
+  border-bottom: 1px solid transparent;
+  transition: all 0.2s ease;
+}
+
+.news-content :deep(a:hover) {
+  color: var(--primary-hover);
+  border-bottom-color: var(--primary-hover);
+}
+
+
 @media (max-width: 768px) {
   .card {
     padding: var(--spacing-md);
@@ -132,6 +153,9 @@ h2::after {
     font-size: var(--text-sm);
   }
 }
+
+
+
 
 @media (max-width: 480px) {
   .card {

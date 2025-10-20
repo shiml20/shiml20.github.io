@@ -32,6 +32,19 @@ export default {
     return {
       publications: [
         {
+          title: 'Latent Diffusion Model Without Variational Autoencoder',
+          authors: '<strong>Minglei Shi*</strong>, Haolin Wang*, Wenzhao Zheng, Ziyang Yuan, Xiaoshi Wu, Xintao Wang, Pengfei Wan, Jie Zhou, Jiwen Lu',
+          venue: 'arXiv, 2025',
+          image: './images/svg.png',
+          projectPage: 'https://howlin-wang.github.io/svg/',
+          links: [
+            { text: 'project page', url: 'https://howlin-wang.github.io/svg/' },
+            { text: 'arXiv', url: 'https://arxiv.org/abs/2510.15301' },
+            { text: 'code', url: 'https://github.com/shiml20/SVG' }
+          ],
+          description: 'We introduce SVG a novel latent diffusion model without variational autoencoders, which unleashes Self-supervised representations for Visual Generation.'
+        },
+        {
           title: 'DiffMoE: Dynamic Token Selection for Scalable Diffusion Transformers',
           authors: '<strong>Minglei Shi*</strong>, Ziyang Yuan*, Haotian Yang, Xintao Wang, Mingwu Zheng, Xin Tao, Wenliang Zhao, Wenzhao Zheng, Jie Zhou, Jiwen Lu, Pengfei Wan, Di Zhang, Kun Gai',
           venue: 'arXiv, 2025',
