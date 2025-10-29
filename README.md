@@ -1,6 +1,6 @@
 # Minglei Shi - Personal Homepage
 
-This is the personal academic homepage of Minglei Shi (史明磊), built with Vue.js.
+This is the personal academic homepage of Minglei Shi / Serry (史明磊), built with Vue.js.
 
 ## About
 
