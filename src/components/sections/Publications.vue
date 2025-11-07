@@ -188,27 +188,34 @@ h2::after {
 
 .pub-links {
   margin-bottom: 10px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
 }
 
 .pub-link {
-  color: var(--primary-color);
+  display: inline-block;
+  padding: 6px 14px;
+  background: linear-gradient(135deg, #faf8ff 0%, #f5f3ff 100%);
+  color: #9077da;
   text-decoration: none;
-  margin-right: var(--spacing-sm);
-  transition: color 0.3s ease;
-  font-size: var(--text-base);
+  border-radius: 8px;
+  transition: all 0.3s ease;
+  font-size: var(--text-sm);
+  font-weight: 500;
+  border: 1px solid #f3e8ff;
+  box-shadow: 0 1px 2px rgba(139, 92, 246, 0.03);
 }
 
 .pub-link:hover {
-  color: var(--primary-hover);
+  background: linear-gradient(135deg, #f3e8ff 0%, #e9d5ff 100%);
+  color: #8b5cf6;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(139, 92, 246, 0.15);
+  border-color: #e9d5ff;
 }
 
 .pub-link::before {
-  content: '/ ';
-  color: var(--text-secondary);
-  margin-right: 4px;
-}
-
-.pub-link:first-child::before {
   content: '';
   margin-right: 0;
 }

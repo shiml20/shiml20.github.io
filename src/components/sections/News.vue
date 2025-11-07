@@ -2,9 +2,14 @@
   <div class="news-section">
     <h2>News</h2>
     <div class="card">
-      <div class="news-item" v-for="(item, index) in newsItems" :key="index">
-        <span class="news-date">{{ item.date }}</span>
-        <span class="news-content" v-html="item.content"></span>
+      <div class="timeline">
+        <div class="news-item" v-for="(item, index) in newsItems" :key="index">
+          <div class="timeline-marker"></div>
+          <div class="news-content-wrapper">
+            <span class="news-date">{{ item.date }}</span>
+            <span class="news-content" v-html="item.content"></span>
+          </div>
+        </div>
       </div>
     </div>
   </div>
@@ -88,33 +93,91 @@ h2::after {
   border-color: var(--border-active);
 }
 
+.timeline {
+  position: relative;
+  padding-left: 40px;
+}
+
+.timeline::before {
+  content: '';
+  position: absolute;
+  left: 12px;
+  top: 12px;
+  bottom: 12px;
+  width: 2px;
+  background: linear-gradient(to bottom, 
+    var(--primary-color) 0%, 
+    rgba(139, 92, 246, 0.4) 50%,
+    rgba(139, 92, 246, 0.1) 100%
+  );
+  border-radius: 2px;
+}
+
 .news-item {
   display: flex;
-  margin: var(--spacing-xs) 0;
-  padding: var(--spacing-xs);
-  border-radius: var(--radius-sm);
+  position: relative;
+  margin: 0 0 var(--spacing-md) 0;
+  padding: 0;
   transition: all 0.3s ease;
   font-size: var(--text-base);
 }
 
-.news-item:hover {
-  background: var(--bg-hover);
-  transform: translateX(5px);
+.news-item:last-child {
+  margin-bottom: 0;
+}
+
+.news-item:hover .timeline-marker {
+  background: var(--primary-color);
+  transform: translateY(-50%) scale(1.4);
+  box-shadow: 0 0 0 6px rgba(139, 92, 246, 0.15);
+}
+
+.timeline-marker {
+  position: absolute;
+  left: -28px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 8px;
+  height: 8px;
+  background: var(--primary-color);
+  border: 3px solid var(--bg-card);
+  border-radius: 50%;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  z-index: 1;
+  box-shadow: 0 0 0 2px var(--primary-color);
+}
+
+.news-content-wrapper {
+  display: flex;
+  flex: 1;
+  align-items: flex-start;
+  padding: var(--spacing-sm) var(--spacing-md);
+  border-radius: 10px;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  background: transparent;
+  border-left: 2px solid transparent;
+}
+
+.news-item:hover .news-content-wrapper {
+  background: linear-gradient(to right, rgba(139, 92, 246, 0.03), transparent);
+  border-left-color: var(--primary-color);
+  transform: translateX(4px);
 }
 
 .news-date {
   flex-shrink: 0;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--primary-color);
-  margin-right: var(--spacing-sm);
-  min-width: 75px;
-  font-size: var(--text-base);
+  margin-right: var(--spacing-md);
+  min-width: 80px;
+  font-size: 0.9em;
+  opacity: 0.9;
 }
 
 .news-content {
   flex: 1;
   color: var(--text-body);
-  line-height: 1.6;
+  line-height: 1.7;
   font-size: var(--text-base);
 }
 
@@ -138,15 +201,32 @@ h2::after {
     padding: var(--spacing-md);
   }
   
-  .news-item {
+  .timeline {
+    padding-left: 30px;
+  }
+  
+  .timeline::before {
+    left: 8px;
+  }
+  
+  .timeline-marker {
+    left: -22px;
+    width: 6px;
+    height: 6px;
+    border-width: 2px;
+  }
+  
+  .news-content-wrapper {
     flex-direction: column;
     gap: 4px;
+    padding: var(--spacing-xs) var(--spacing-sm);
   }
   
   .news-date {
     min-width: auto;
     font-size: var(--text-sm);
     margin-bottom: 2px;
+    margin-right: 0;
   }
   
   .news-content {
