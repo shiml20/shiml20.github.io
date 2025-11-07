@@ -15,25 +15,25 @@
           Feel free to reach out to me at 📧 <a href="mailto:sml25@mails.tsinghua.edu.cn"><strong>sml25@mails.tsinghua.edu.cn</strong></a> for any collaboration opportunities!
         </p>
         <div class="contact-links">
-          <span class="contact-item">
+          <a href="mailto:sml25@mails.tsinghua.edu.cn" class="contact-item" target="_blank">
             Email
             <span class="contact-tooltip">sml25@mails.tsinghua.edu.cn</span>
-          </span>
+          </a>
           <span class="separator">/</span>
-          <span class="contact-item">
+          <a href="https://github.com/shiml20" class="contact-item" target="_blank" rel="noopener noreferrer">
             Github
             <span class="contact-tooltip">https://github.com/shiml20</span>
-          </span>
+          </a>
           <span class="separator">/</span>
-          <span class="contact-item">
+          <a href="tel:+8613256511260" class="contact-item">
             Phone
             <span class="contact-tooltip">+86 132 5651 1260</span>
-          </span>
+          </a>
           <span class="separator">/</span>
-          <span class="contact-item">
+          <a href="weixin://" class="contact-item" @click.prevent="copyToClipboard('13256511260')">
             WeChat
             <span class="contact-tooltip">13256511260</span>
-          </span>
+          </a>
         </div>
       </div>
       <div class="profile-image">
@@ -45,7 +45,16 @@
 
 <script>
 export default {
-  name: 'Profile'
+  name: 'Profile',
+  methods: {
+    copyToClipboard(text) {
+      navigator.clipboard.writeText(text).then(() => {
+        alert('WeChat ID copied to clipboard: ' + text);
+      }).catch(err => {
+        console.error('Failed to copy: ', err);
+      });
+    }
+  }
 }
 </script>
 
@@ -151,6 +160,7 @@ export default {
   display: inline-block;
   padding: 4px var(--spacing-xs);
   font-weight: 500;
+  text-decoration: none;
 }
 
 .contact-item:hover {
