@@ -32,6 +32,18 @@ export default {
     return {
       publications: [
         {
+          title: 'SVG-T2I: Scaling Up Text-to-Image Latent Diffusion Model Without Variational Autoencoder',
+          authors: '<strong>Minglei Shi*</strong>, Haolin Wang*, Borui Zhang, Wenzhao Zheng, Bohan Zeng, Ziyang Yuan, Xiaoshi Wu, Yuanxing Zhang, Huan Yang, Xintao Wang, Pengfei Wan, Kun Gai, Jie Zhou, Jiwen Lu',
+          venue: 'arXiv, 2025',
+          image: './images/svg_t2i.png',
+          links: [
+            { text: 'arXiv', url: 'https://arxiv.org/abs/2512.11749' },
+            { text: 'code', url: 'https://github.com/KlingTeam/SVG-T2I' },
+            { text: 'model zoo', url: 'https://huggingface.co/KlingTeam/SVG-T2I' }
+          ],
+          description: 'SVG-T2I, an experimental research project aimed at providing the community with a representation-based text-to-image generation framework for further exploration and study.'
+        },
+        {
           title: 'Latent Diffusion Model Without Variational Autoencoder',
           authors: '<strong>Minglei Shi*</strong>, Haolin Wang*, Wenzhao Zheng, Ziyang Yuan, Xiaoshi Wu, Xintao Wang, Pengfei Wan, Jie Zhou, Jiwen Lu',
           venue: 'arXiv, 2025',

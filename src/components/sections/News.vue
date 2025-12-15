@@ -22,6 +22,12 @@ export default {
     return {
       newsItems: [
         {
+          date: '2025-12',
+          // content: '🔥 SVG is released. I worked with [Haolin Wang](https://howlin-wang.github.io/).'
+          // content: '🔥 SVG is released. I worked with <a href="https://howlin-wang.github.io/" target="_blank" rel="noopener noreferrer">Haolin Wang</a>.'
+          content: '🔥 SVG-T2I is released. code is available at <a href="https://github.com/KlingTeam/SVG-T2I" target="_blank" rel="noopener noreferrer">SVG-T2I GitHub</a>.'
+        },
+        {
           date: '2025-10',
           // content: '🔥 SVG is released. I worked with [Haolin Wang](https://howlin-wang.github.io/).'
           // content: '🔥 SVG is released. I worked with <a href="https://howlin-wang.github.io/" target="_blank" rel="noopener noreferrer">Haolin Wang</a>.'
@@ -43,10 +49,10 @@ export default {
           date: '2024-09',
           content: '⚡️ FlowTurbo is accepted to NeurIPS 2024. A nice academic journey with Wenliang Zhao.'
         },
-        {
-          date: '2024-06',
-          content: '🔮 One Paper is accepted to Particuology. A memorable start with Zirui Xia and Quan Zou.'
-        }
+        // {
+        //   date: '2024-06',
+        //   content: '🔮 One Paper is accepted to Particuology. A memorable start with Zirui Xia and Quan Zou.'
+        // }
       ]
     }
   }
