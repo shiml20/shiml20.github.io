@@ -46,7 +46,7 @@ export default {
         {
           title: 'Latent Diffusion Model Without Variational Autoencoder',
           authors: '<strong>Minglei Shi*</strong>, Haolin Wang*, Wenzhao Zheng, Ziyang Yuan, Xiaoshi Wu, Xintao Wang, Pengfei Wan, Jie Zhou, Jiwen Lu',
-          venue: 'arXiv, 2025',
+          venue: 'ICLR, 2026',
           image: './images/svg.png',
           projectPage: 'https://howlin-wang.github.io/svg/',
           links: [
