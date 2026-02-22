@@ -70,6 +70,20 @@ export default {
           description: 'Proposed DiffMoE to effectively scale DiT models, achieving 3× performance with only 1× activation parameters.'
         },
         {
+          title: 'FlowTurbo: Accelerating Flow-based Image Generation Models via Multi-stage Refinement',
+          authors: 'Wenliang Zhao*, <strong>Minglei Shi*</strong>, Xumin Yu, Jie Zhou, Jiwen Lu',
+          venue: 'IEEE Transactions on Pattern Analysis and Machine Intelligence (TPAMI), 2026',
+          image: './images/flowturbo_pami.jpg',
+          projectPage: 'https://flowturbo.ivg-research.xyz/',
+          links: [
+            { text: 'IEEE Xplore', url: 'https://ieeexplore.ieee.org/document/11397502' },
+            { text: 'project page', url: 'https://flowturbo.ivg-research.xyz/' },
+            { text: 'arXiv', url: 'https://arxiv.org/abs/2409.18128' },
+            { text: 'code', url: 'https://github.com/shiml20/FlowTurbo' }
+          ],
+          description: 'Extended journal version of our NeurIPS 2024 work. We propose FlowTurbo framework to accelerate flow-based models via multi-stage refinement, achieving acceleration ratio of 53.1%~58.3% on class-conditional generation and 29.8%~38.5% on text-to-image generation.'
+        },
+        {
           title: 'FlowTurbo: Towards Real-time Flow-Based Image Generation with Velocity Refiner',
           authors: 'Wenliang Zhao*, <strong>Minglei Shi*</strong>, Xumin Yu, Jie Zhou, Jiwen Lu',
           venue: 'NeurIPS, 2024',
@@ -80,7 +94,7 @@ export default {
             { text: 'arXiv', url: 'https://arxiv.org/abs/2409.18128' },
             { text: 'code', url: 'https://github.com/shiml20/FlowTurbo' }
           ],
-          description: 'Developed acceleration framework for diffusion models, achieving 38.6ms/img (FID50K=3.93).'
+          description: 'Developed acceleration framework for flow-based models, achieving 38.6ms/img (FID50K=3.93). This work proposes a lightweight velocity refiner and several techniques to accelerate sampling while enhancing quality.'
         },
         {
           title: 'Emulating Human-like Adaptive Vision for Efficient and Flexible Machine Visual Perception',

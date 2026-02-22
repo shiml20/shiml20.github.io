@@ -27,6 +27,10 @@ export default {
     return {
       scholarships: [
         {
+          title: '<strong>Future Scholar Scholarship</strong> (For Ph.D with high academic potential)' ,
+          date: '2025'
+        },
+        {
           title: '<strong>Tsinghua University Special Scholarship</strong> (Highest honor at Tsinghua University)',
           date: '2024'
         },
