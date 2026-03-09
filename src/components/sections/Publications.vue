@@ -5,7 +5,7 @@
     
     <div class="publication-item" v-for="(pub, index) in publications" :key="index">
       <div class="pub-image">
-        <img :src="pub.image" :alt="pub.title" />
+        <img :src="pub.image" :alt="pub.title" loading="lazy" />
       </div>
       <div class="pub-details">
         <a :href="pub.projectPage" class="pub-title" target="_blank">
@@ -251,33 +251,6 @@ h2::after {
   line-height: 1.7;
   font-size: var(--text-base);
 }
-
-/* .pub-image {
-  flex-shrink: 0;
-  width: 200px;
-}
-
-.pub-image img {
-  width: 100%;
-  border-radius: var(--radius-md);
-  box-shadow: var(--shadow-sm);
-  transition: all 0.3s ease;
-} */
-
-/* .pub-image img:hover {
-  transform: scale(1.05);
-  box-shadow: var(--shadow-md);
-} */
-
-/* @media (max-width: 768px) {
-  .publication-item {
-    flex-direction: column;
-  }
-  
-  .pub-image {
-    width: 100%;
-  }
-} */
 
 .pub-image {
   flex-shrink: 0;

@@ -43,16 +43,18 @@ export default {
       <!-- <Footer/> -->
       
       <!-- 回到顶部按钮 -->
-      <button 
-        class="back-to-top" 
+      <Transition name="back-to-top">
+      <button
+        v-if="showBackToTop"
+        class="back-to-top"
         @click="scrollToTop"
-        v-show="showBackToTop"
         aria-label="Back to top"
       >
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
           <polyline points="18 15 12 9 6 15"></polyline>
         </svg>
       </button>
+      </Transition>
     </div>
 </template>
 
@@ -125,15 +127,27 @@ html {
   font-weight: bold;
   cursor: pointer;
   box-shadow: var(--shadow-lg);
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  transition: background 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+              box-shadow 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+              transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   z-index: 1000;
   display: flex;
   align-items: center;
   justify-content: center;
-  opacity: 0;
-  visibility: hidden;
-  transform: translateY(20px);
   backdrop-filter: blur(10px);
+}
+
+/* Vue transition for back-to-top */
+.back-to-top-enter-active,
+.back-to-top-leave-active {
+  transition: opacity 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+              transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.back-to-top-enter-from,
+.back-to-top-leave-to {
+  opacity: 0;
+  transform: translateY(20px);
 }
 
 .back-to-top svg {
@@ -147,13 +161,6 @@ html {
   50% {
     transform: translateY(-4px);
   }
-}
-
-.back-to-top[style*="display: block"],
-.back-to-top:not([style*="display: none"]) {
-  opacity: 1;
-  visibility: visible;
-  transform: translateY(0);
 }
 
 .back-to-top:hover {

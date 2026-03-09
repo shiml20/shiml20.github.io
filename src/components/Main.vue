@@ -19,16 +19,31 @@ export default {
   },
   data() {
     return {
+      activeSection: 'profile',
       navItems: [
-        { label: 'About', href: '#profile' },
-        { label: 'News', href: '#news' },
-        { label: 'Publications', href: '#publications' },
-        { label: 'Experience', href: '#experience' },
-        { label: 'Honors & Awards', href: '#awards' },
-        { label: 'Miscellaneous', href: '#misc' },
-        { label: 'Photography', href: '#photography' },
+        { label: 'About', href: '#profile', id: 'profile' },
+        { label: 'News', href: '#news', id: 'news' },
+        { label: 'Publications', href: '#publications', id: 'publications' },
+        { label: 'Experience', href: '#experience', id: 'experience' },
+        { label: 'Honors & Awards', href: '#awards', id: 'awards' },
+        { label: 'Miscellaneous', href: '#misc', id: 'misc' },
+        { label: 'Photography', href: '#photography', id: 'photography' },
       ]
     }
+  },
+  mounted() {
+    const sections = document.querySelectorAll('section[id], #photography')
+    this._observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          this.activeSection = entry.target.id
+        }
+      })
+    }, { rootMargin: '-20% 0px -65% 0px' })
+    sections.forEach(s => this._observer.observe(s))
+  },
+  beforeUnmount() {
+    if (this._observer) this._observer.disconnect()
   }
 }
 </script>
@@ -40,7 +55,7 @@ export default {
         <h3>Contents</h3>
         <ul>
           <li v-for="item in navItems" :key="item.href">
-            <a :href="item.href">{{ item.label }}</a>
+            <a :href="item.href" :class="{ active: activeSection === item.id }">{{ item.label }}</a>
           </li>
         </ul>
       </nav>
@@ -90,8 +105,8 @@ export default {
 .side-nav {
   width: 220px;
   flex-shrink: 0;
-  background: #ffffff;
-  border-radius: 6px;
+  background: var(--bg-card);
+  border-radius: var(--radius-sm);
   padding: 24px 16px;
   border: none;
   position: sticky;
@@ -104,7 +119,7 @@ export default {
   font-size: 14px;
   font-weight: 600;
   letter-spacing: 0.3px;
-  color: #1a1a1a;
+  color: var(--text-primary);
   margin-bottom: 12px;
   text-transform: uppercase;
 }
@@ -119,7 +134,7 @@ export default {
 }
 
 .side-nav li a {
-  color: #57606a;
+  color: var(--text-secondary);
   text-decoration: none;
   font-size: 14px;
   line-height: 1.5;
@@ -130,9 +145,17 @@ export default {
 }
 
 .side-nav li a:hover {
-  color: #8c2abd;
-  background: #f6f8fa;
+  color: var(--primary-color);
+  background: var(--bg-hover);
   text-decoration: none;
+}
+
+.side-nav li a.active {
+  color: var(--primary-color);
+  background: var(--bg-hover);
+  font-weight: 600;
+  border-left: 2px solid var(--primary-color);
+  padding-left: 6px;
 }
 
 .content-area {
@@ -144,8 +167,8 @@ export default {
 .content-section {
   margin-bottom: 5px;
   padding: 2px 40px;
-  background: #ffffff;
-  border-radius: none;
+  background: var(--bg-card);
+  border-radius: 0;
   border: none;
 }
 

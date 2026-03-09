@@ -9,7 +9,7 @@
             <p class="position">Visual Generation Research Intern</p>
           </div>
           <div class="date-location">
-            <span class="date">2024.07 - </span>
+            <span class="date">2024.07 - Present</span>
             <span class="location">Beijing</span>
           </div>
         </div>

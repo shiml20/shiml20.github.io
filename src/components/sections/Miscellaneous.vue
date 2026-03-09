@@ -4,11 +4,10 @@
     <div class="card">
       <p>
         <strong>Conference Reviewer:</strong> ICLR<br>
-        <strong>Undergraduate Teaching:</strong> Undergraduate class counselor (Undergraduate Students of the Class of 2025, Department of Automation, Tsinghua Universit). Hope they have a good 
-        undergraduate study life in Tsinghua.<br> 
+        <strong>Undergraduate Teaching:</strong> Undergraduate class counselor (Undergraduate Students of the Class of 2025, Department of Automation, Tsinghua University). Hope they have a good undergraduate study life in Tsinghua.<br>
         <strong>Interests:</strong> Photography, Basketball, Rubik's Cube, Ping-pong. My favorite activities include capturing moments through photography, 
         playing basketball with friends and watching NBA, my favorite NBA player is Stephen Curry.<br>
-        <strong>Gaming:</strong> Texas Hold’em poker, Honor of Kings, DNF. I enjoy the uncertainty in life, so I like the games that involve strategy and luck..<br>
+        <strong>Gaming:</strong> Texas Hold’em poker, Honor of Kings, DNF. I enjoy the uncertainty in life, so I like the games that involve strategy and luck.<br>
         <strong>Sports:</strong> Regular participant in Tsinghua sports competitions including "Last Kick", "Purple Summit", and "Ma Yuehan Cup"<br>
         <strong>Volunteering and Social Practice:</strong> I'm a leader and deep participant in various volunteering and social practice activities. 
         I've led team to Japan, UK, and multiple provinces in China for social practice programs,

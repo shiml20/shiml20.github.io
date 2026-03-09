@@ -30,8 +30,8 @@
             <span class="contact-tooltip">+86 132 5651 1260</span>
           </a>
           <span class="separator">/</span>
-          <a href="weixin://" class="contact-item" @click.prevent="copyToClipboard('13256511260')">
-            WeChat
+          <a href="weixin://" class="contact-item" :class="{ copied: copiedWeChat }" @click.prevent="copyToClipboard('13256511260')">
+            {{ copiedWeChat ? 'Copied!' : 'WeChat' }}
             <span class="contact-tooltip">13256511260</span>
           </a>
         </div>
@@ -46,13 +46,19 @@
 <script>
 export default {
   name: 'Profile',
+  data() {
+    return {
+      copiedWeChat: false
+    }
+  },
   methods: {
     copyToClipboard(text) {
       navigator.clipboard.writeText(text).then(() => {
-        alert('WeChat ID copied to clipboard: ' + text);
+        this.copiedWeChat = true
+        setTimeout(() => { this.copiedWeChat = false }, 2000)
       }).catch(err => {
-        console.error('Failed to copy: ', err);
-      });
+        console.error('Failed to copy: ', err)
+      })
     }
   }
 }
@@ -92,34 +98,6 @@ export default {
 .profile-text :deep(strong) {
   color: var(--primary-color);
   font-weight: 600;
-}
-
-/* 字体选择 */
-
-/* 优雅衬线 */
-/* .profile-text p {
-  font-family: 'Georgia', 'Palatino', 'Times New Roman', serif;
-  color: #4c4464;
-  line-height: 1.8;
-  margin-bottom: 18px;
-  font-size: 15px;
-  letter-spacing: 0.3px;
-} */
-
-/* 现代无衬线 */
-.profile-text p {
-  color: #4c4464;
-  line-height: 1.8;
-  margin-bottom: 24px;
-  font-size: 15px;
-  padding-left: 12px;
-  border-left: 3px solid #e9d5ff;
-  transition: all 0.3s ease;
-}
-
-.profile-text p:hover {
-  border-left-color: #a78bfa;
-  padding-left: 16px;
 }
 
 .name {
@@ -165,6 +143,11 @@ export default {
 
 .contact-item:hover {
   color: var(--primary-color);
+}
+
+.contact-item.copied {
+  color: #16a34a;
+  font-weight: 600;
 }
 
 .contact-tooltip {
@@ -214,7 +197,7 @@ export default {
 }
 
 .profile-image img:hover {
-  transform: scale(1.05) rotate(2deg);
+  transform: scale(1.04);
   box-shadow: var(--shadow-xl);
 }
 

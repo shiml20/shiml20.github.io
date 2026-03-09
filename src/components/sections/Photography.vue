@@ -94,7 +94,18 @@ export default {
       if (this.currentImageIndex > 0) {
         this.currentImageIndex--
       }
+    },
+    handleKeydown(e) {
+      if (!this.selectedCategory) return
+      if (e.key === 'ArrowRight') this.nextImage()
+      if (e.key === 'ArrowLeft') this.prevImage()
     }
+  },
+  mounted() {
+    window.addEventListener('keydown', this.handleKeydown)
+  },
+  beforeUnmount() {
+    window.removeEventListener('keydown', this.handleKeydown)
   }
 }
 </script>
@@ -139,9 +150,10 @@ export default {
             ←
           </button>
           
-          <img 
-            :src="currentImage.src" 
-            :alt="currentImage.caption" 
+          <img
+            :src="currentImage.src"
+            :alt="currentImage.caption"
+            loading="lazy"
           />
           
           <button 
@@ -172,7 +184,7 @@ export default {
             :class="{ 'active': index === currentImageIndex }"
             @click="currentImageIndex = index"
           >
-            <img :src="image.src" :alt="image.caption" />
+            <img :src="image.src" :alt="image.caption" loading="lazy" />
           </div>
         </div>
       </div>
