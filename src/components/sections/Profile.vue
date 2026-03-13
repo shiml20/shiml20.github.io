@@ -9,7 +9,7 @@
           I finished my bachelor's degree in Automation at Tsinghua University in 2025.
         </p>
         <p class="research-focus">
-          My current research focuses on <strong>multi-modal generative models</strong>. I'm also building a startup focus on <strong>artificial intelligence applications</strong>.
+          My current research focuses on <strong>multi-modal generative models</strong>, with a broad interest in the evolution of <strong>unified multimodal systems</strong> and <strong>agentic AI</strong>. I also serve as CTO of a startup dedicated to bringing <strong>AI to real-world applications</strong>.
         </p>
         <p class="contact-note">
           Feel free to reach out to me at 📧 <a href="mailto:sml25@mails.tsinghua.edu.cn"><strong>sml25@mails.tsinghua.edu.cn</strong></a> for any collaboration opportunities!
