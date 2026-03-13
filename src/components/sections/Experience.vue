@@ -6,40 +6,39 @@
         <div class="experience-header">
           <div class="company-info">
             <h3 class="company-name">Kling Team, Kuaishou Technology</h3>
-            <p class="position">Visual Generation Research Intern</p>
+            <p class="position">Video Generation Intern</p>
           </div>
           <div class="date-location">
-            <span class="date">2024.07 - Present</span>
+            <span class="date">2024.07 - 2025.12</span>
             <span class="location">Beijing</span>
           </div>
         </div>
-        <!-- <div class="experience-content">
-          <ul class="responsibilities">
-            <li>在这里填写工作职责和成果</li>
-            <li>可以添加多条内容</li>
-            <li>描述具体的项目经验</li>
-          </ul>
-        </div> -->
       </div>
 
-      <!-- 可以复制上面的 experience-item 结构添加更多实习经历 -->
       <div class="experience-item">
         <div class="experience-header">
           <div class="company-info">
-            <h3 class="company-name">Strategy Team, Zhuoshi Fund</h3>
-            <p class="position">Strategy Research Intern</p>
+            <h3 class="company-name">Seedance Team, ByteDance</h3>
+            <p class="position">Video Generation Intern</p>
           </div>
           <div class="date-location">
-            <span class="date">2023.08 - 2023.10</span>
+            <span class="date">2024.06 - 2024.07</span>
             <span class="location">Beijing</span>
           </div>
         </div>
-        <!-- <div class="experience-content">
-          <ul class="responsibilities">
-            <li>工作内容描述</li>
-            <li>项目成果</li>
-          </ul>
-        </div> -->
+      </div>
+
+      <div class="experience-item">
+        <div class="experience-header">
+          <div class="company-info">
+            <h3 class="company-name">Zhuoshi Fund</h3>
+            <p class="position">Quantitative Researcher</p>
+          </div>
+          <div class="date-location">
+            <span class="date">2023.08 - 2023.11</span>
+            <span class="location">Beijing</span>
+          </div>
+        </div>
       </div>
     </div>
   </div>
