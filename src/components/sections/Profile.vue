@@ -27,7 +27,7 @@
           <span class="separator">/</span>
           <a href="https://shiml20.github.io/myblog/" class="contact-item" target="_blank" rel="noopener noreferrer">
             Blog
-            <span class="contact-tooltip">思维生产线 · Blog</span>
+            <span class="contact-tooltip">熵减心流 · Blog</span>
           </a>
           <span class="separator">/</span>
           <a href="tel:+8613256511260" class="contact-item">
