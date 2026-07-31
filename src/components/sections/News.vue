@@ -22,6 +22,14 @@ export default {
     return {
       newsItems: [
         {
+          date: '2026-07',
+          content: '🔥 EvoGUI is released: an evolution-aware benchmark for GUI state-transition understanding. Read the paper <a href="https://arxiv.org/abs/2607.17050" target="_blank" rel="noopener noreferrer">here</a>.'
+        },
+        {
+          date: '2026-06',
+          content: '🚀 Syll is released: open-source personal automation with cross-surface execution. Code is available at <a href="https://github.com/THU-SAGE/syll" target="_blank" rel="noopener noreferrer">THU-SAGE/syll</a>.'
+        },
+        {
           date: '2026-02',
           content: '🎉 FlowTurbo is accepted by IEEE TPAMI. Check it out <a href="https://ieeexplore.ieee.org/document/11397502" target="_blank" rel="noopener noreferrer">here</a>.'
         },

@@ -2,6 +2,7 @@
 import Profile from './sections/Profile.vue'
 import News from './sections/News.vue'
 import Publications from './sections/Publications.vue'
+import Experiments from './sections/Experiments.vue'
 import Experience from './sections/Experience.vue'
 import Awards from './sections/Awards.vue'
 import Miscellaneous from './sections/Miscellaneous.vue'
@@ -12,6 +13,7 @@ export default {
     Profile,
     News,
     Publications,
+    Experiments,
     Experience,
     Awards,
     Miscellaneous,
@@ -24,6 +26,7 @@ export default {
         { label: 'About', href: '#profile', id: 'profile' },
         { label: 'News', href: '#news', id: 'news' },
         { label: 'Publications', href: '#publications', id: 'publications' },
+        { label: 'Experiments', href: '#experiments', id: 'experiments' },
         { label: 'Experience', href: '#experience', id: 'experience' },
         { label: 'Honors & Awards', href: '#awards', id: 'awards' },
         { label: 'Miscellaneous', href: '#misc', id: 'misc' },
@@ -71,6 +74,10 @@ export default {
 
       <section id="publications" class="content-section">
         <Publications/>
+      </section>
+
+      <section id="experiments" class="content-section">
+        <Experiments/>
       </section>
       
       <section id="experience" class="content-section">

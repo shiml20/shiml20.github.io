@@ -36,12 +36,37 @@ export default {
           authors: '<strong>Minglei Shi*</strong>, Haolin Wang*, Borui Zhang, Wenzhao Zheng, Bohan Zeng, Ziyang Yuan, Xiaoshi Wu, Yuanxing Zhang, Huan Yang, Xintao Wang, Pengfei Wan, Kun Gai, Jie Zhou, Jiwen Lu',
           venue: 'arXiv, 2025',
           image: './images/svg_t2i.png',
+          projectPage: 'https://arxiv.org/abs/2512.11749',
           links: [
             { text: 'arXiv', url: 'https://arxiv.org/abs/2512.11749' },
             { text: 'code', url: 'https://github.com/KlingTeam/SVG-T2I' },
             { text: 'model zoo', url: 'https://huggingface.co/KlingTeam/SVG-T2I' }
           ],
           description: 'SVG-T2I, an experimental research project aimed at providing the community with a representation-based text-to-image generation framework for further exploration and study.'
+        },
+        {
+          title: 'EvoGUI: An Evolution-Aware Benchmark for GUI State-Transition Understanding',
+          authors: '<strong>Minglei Shi*</strong>, Yaohan Yang*, Borui Zhang, Jie Zhou, Jiwen Lu',
+          venue: 'arXiv, 2026',
+          image: './images/evogui_method.png',
+          projectPage: 'https://arxiv.org/abs/2607.17050',
+          links: [
+            { text: 'arXiv', url: 'https://arxiv.org/abs/2607.17050' },
+            { text: 'code', url: 'https://github.com/Yyhhh6/EvoGUI' }
+          ],
+          description: 'Introduced EvoGUI-Bench, an annotation-free diagnostic benchmark that converts logged GUI trajectories into temporal ordering, inverse action prediction, and reachability probes for GUI state-transition understanding.'
+        },
+        {
+          title: 'Syll: Open-Source Personal Automation with Cross-Surface Execution',
+          authors: 'Bo Zhang*, Borui Zhang*, Chenghao Jiang*, <strong>Minglei Shi*</strong>, Xiaofeng Wang, Zheng Zhu, Jie Zhou, Jiwen Lu',
+          venue: 'arXiv, 2026',
+          image: './images/syll_arch.png',
+          projectPage: 'https://arxiv.org/abs/2606.07594',
+          links: [
+            { text: 'arXiv', url: 'https://arxiv.org/abs/2606.07594' },
+            { text: 'code', url: 'https://github.com/THU-SAGE/syll' }
+          ],
+          description: 'Built an open-source personal automation agent for cross-surface execution, connecting chat interfaces, skills, memory, tool use, scheduled rituals, and GUI interaction into a practical multimodal agent system.'
         },
         {
           title: 'Latent Diffusion Model Without Variational Autoencoder',
