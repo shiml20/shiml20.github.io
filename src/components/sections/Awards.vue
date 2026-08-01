@@ -53,6 +53,10 @@ export default {
       ],
       otherAwards: [
         {
+          title: 'Merit Student, Tsinghua University',
+          date: '2026'
+        },
+        {
           title: 'Outstanding undergraduate graduate of Beijing',
           date: '2025'
         },

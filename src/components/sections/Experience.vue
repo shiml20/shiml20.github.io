@@ -5,6 +5,19 @@
       <div class="experience-item">
         <div class="experience-header">
           <div class="company-info">
+            <h3 class="company-name">Seedream Team, ByteDance Seed</h3>
+            <p class="position">Unified Understanding and Generation Research Intern</p>
+          </div>
+          <div class="date-location">
+            <span class="date">2026.01 - Present</span>
+            <span class="location">Beijing</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="experience-item">
+        <div class="experience-header">
+          <div class="company-info">
             <h3 class="company-name">Kling Team, Kuaishou Technology</h3>
             <p class="position">Video Generation Intern</p>
           </div>
