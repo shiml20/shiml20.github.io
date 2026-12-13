@@ -2,54 +2,15 @@
   <div class="experience-section">
     <h2>Experience</h2>
     <div class="card">
-      <div class="experience-item">
+      <div v-for="item in experiences" :key="item.company" class="experience-item">
         <div class="experience-header">
           <div class="company-info">
-            <h3 class="company-name">Seedream Team, ByteDance Seed</h3>
-            <p class="position">Unified Understanding and Generation Research Intern</p>
+            <h3 class="company-name">{{ item.company }}</h3>
+            <p class="position">{{ item.position }}</p>
           </div>
           <div class="date-location">
-            <span class="date">2026.01 - Present</span>
-            <span class="location">Beijing</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="experience-item">
-        <div class="experience-header">
-          <div class="company-info">
-            <h3 class="company-name">Kling Team, Kuaishou Technology</h3>
-            <p class="position">Video Generation Intern</p>
-          </div>
-          <div class="date-location">
-            <span class="date">2024.07 - 2025.12</span>
-            <span class="location">Beijing</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="experience-item">
-        <div class="experience-header">
-          <div class="company-info">
-            <h3 class="company-name">Seedance Team, ByteDance</h3>
-            <p class="position">Video Generation Intern</p>
-          </div>
-          <div class="date-location">
-            <span class="date">2024.06 - 2024.07</span>
-            <span class="location">Beijing</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="experience-item">
-        <div class="experience-header">
-          <div class="company-info">
-            <h3 class="company-name">Zhuoshi Fund</h3>
-            <p class="position">Quantitative Researcher</p>
-          </div>
-          <div class="date-location">
-            <span class="date">2023.08 - 2023.11</span>
-            <span class="location">Beijing</span>
+            <span class="date">{{ item.date }}</span>
+            <span class="location">{{ item.location }}</span>
           </div>
         </div>
       </div>
@@ -57,10 +18,8 @@
   </div>
 </template>
 
-<script>
-export default {
-  name: 'Experience'
-}
+<script setup>
+import { experiences } from '../../content/experience.js'
 </script>
 
 <style scoped>

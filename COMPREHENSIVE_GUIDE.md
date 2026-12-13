@@ -2,11 +2,9 @@
 
 ## 项目概述
 
-这是 Minglei Shi / Serry（史明磊）的个人学术主页，使用 Vue.js 构建。
+这是 Minglei Shi / Serry（史明磊）的[个人学术主页](https://shiml20.github.io/)。[博客](https://shiml20.github.io/myblog/)是独立项目，更新主页不需要修改博客。
 
-- **作者身份**：清华大学自动化系一年级博士生
-- **导师**：鲁继文教授和周杰教授
-- **研究方向**：世界模型和多模态生成模型
+更新文字或条目请从 [`src/content/`](src/content/) 开始，具体见[内容自定义](#内容自定义)。页面标题和搜索摘要另见 [`index.html`](index.html)。
 
 ## 技术栈
 
@@ -22,13 +20,8 @@
 npm install
 ```
 
-### 2. 添加图片
-将以下图片添加到 `/public/images/`：
-- `sml.jpg` - 个人照片
-- `diffmoe.png` - DiffMoE 项目缩略图
-- `flowturbo.png` - FlowTurbo 项目缩略图
-- `nmi25.png` - AdaptiveNN 项目缩略图
-- `voidage-correction.png` - Voidage correction 项目缩略图
+### 2. 图片资源
+现有图片已随仓库提供。新头像和论文缩略图放在 `public/images/`，摄影作品放在 `public/images/photography/`。引用时省略 `public`，例如 `./images/evogui_method.png`。
 
 ### 3. 运行开发服务器
 ```bash
@@ -53,6 +46,7 @@ shiml20.github.io/
 ├── public/
 │   └── images/          # 图片资源
 ├── src/
+│   ├── content/         # 七个栏目对应的文案与列表
 │   ├── components/
 │   │   ├── sections/    # 页面区块组件
 │   │   └── Main.vue     # 主布局组件
@@ -65,18 +59,19 @@ shiml20.github.io/
 
 ## 内容自定义
 
-### 更新个人信息
-编辑 `/src/components/sections/` 下的 Vue 组件：
-- **Profile.vue** - 更新个人简介、联系方式和链接
-- **News.vue** - 添加或修改新闻条目
-- **Publications.vue** - 更新出版物列表
-- **Awards.vue** - 修改奖学金和奖项
-- **Miscellaneous.vue** - 更新兴趣和活动
+### 按页面顺序维护
+- [About](src/content/profile.html)：个人简介、研究方向、联系方式、博客链接和头像。修改联系方式时同步检查链接、提示文字和复制按钮。
+- [News](src/content/news.js)：在 `newsItems` 开头增加动态，日期格式为 `YYYY-MM`。
+- [Publications](src/content/publications.js)：`publications` 中每项包含题名、作者、发表信息、缩略图、项目页、相关链接和简介。标题链接取自 `projectPage`，下方按钮取自 `links`。
+- [Experience](src/content/experience.js)：在 `experiences` 中维护团队、职位、时间和地点。
+- [Honors & Awards](src/content/awards.js)：`scholarships` 为奖学金，`otherAwards` 为其他荣誉。
+- [Miscellaneous](src/content/miscellaneous.html)：审稿、学生工作、兴趣及社会实践。
+- [Photography](src/content/photography.js)：在 `categories` 中维护相册及其 `images`，分类 ID 使用不重复的正整数，每组内的图片 ID 不能重复。
+
+两个 HTML 文件是 Vue 模板，保留其中的指令和绑定。列表按文件内顺序显示，不自动排序。动态正文、论文作者和奖学金标题会按 HTML 渲染，只填写自己核对过的内容。
 
 ### 导航菜单
-导航菜单根据 `Main.vue` 中的 sections 自动生成。添加或移除 sections：
-1. 编辑 `/src/components/Main.vue` 中的 `navItems` 数组
-2. 添加或移除对应的 section 组件
+增删或调整栏目顺序时，同步更新 [`Main.vue`](src/components/Main.vue) 的 `navItems` 数组和模板里的组件顺序。每个导航项的 `id` 必须与对应的 `section` 一致。
 
 ## 主题定制
 
@@ -123,7 +118,7 @@ shiml20.github.io/
 ## 摄影作品组件
 
 ### 组件位置
-`src/components/sections/Photography.vue`
+相册数据在 `src/content/photography.js`，展示及键盘交互在 `src/components/sections/Photography.vue`。
 
 ### 核心功能（v3.1）
 - 支持最多 10 个便利贴分类
@@ -135,7 +130,7 @@ shiml20.github.io/
 
 ### 数据结构示例
 ```javascript
-categories: [
+export const categories = [
   { 
     id: 1, 
     title: 'Sunset', 
@@ -178,23 +173,12 @@ categories: [
 
 ## 部署到 GitHub Pages
 
-### 1. 更新 vite.config.js
-```javascript
-// 如果仓库名是 username.github.io
-base: '/',
+主页发布在域名根路径，`vite.config.js` 的 `base` 保持为 `/`。
 
-// 如果仓库名是其他名称（如 'page'）
-base: '/page/',
-```
-
-### 2. 构建和部署
-```bash
-npm run build
-```
-然后将 `dist` 文件夹推送到 `gh-pages` 分支，或使用 GitHub Action 自动部署。
-
-### 3. 配置 GitHub Pages
-在仓库设置中，将 GitHub Pages 设置为使用 `gh-pages` 分支。
+1. 本地运行 `npm run build` 和 `npm run preview`。确认新增的 `src/content/` 文件和图片都被 Git 跟踪。
+2. 推送 `main` 后，[CI 工作流](.github/workflows/ci.yml) 构建 `dist/` 并将产物推送到 `gh-pages` 分支。不要手动编辑产物分支。
+3. 在 [Pages 设置](https://github.com/shiml20/shiml20.github.io/settings/pages) 核对发布源：`Deploy from a branch` → `gh-pages` → `/(root)`。这是当前工作流需要的配置，不代表线上已启用。
+4. 在 [Actions](https://github.com/shiml20/shiml20.github.io/actions) 分别确认 CI 和 Pages 发布结果。CI 成功写入分支不等于站点已上线。若首页返回 `Site not found`，先查发布源和最新 Pages 部署，再排查具体资源。
 
 ## 评论功能配置
 
@@ -224,9 +208,8 @@ npm run build
 # 预览生产构建
 npm run preview
 
-# 干净重装（遇到问题时）
-rm -rf node_modules package-lock.json
-npm install
+# 按已有锁文件重装依赖
+npm ci
 ```
 
 ## 故障排除

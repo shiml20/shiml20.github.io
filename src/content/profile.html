@@ -1,0 +1,47 @@
+<div class="profile-section">
+  <div class="profile-content">
+    <div class="profile-text">
+      <h1 class="name">Minglei Shi 史明磊</h1>
+      <h1 class="title">Ph.D @ Tsinghua University</h1>
+      <p class="bio">
+        I am a first-year Ph.D student in the Department of Automation at Tsinghua University, advised by Prof. Jiwen Lu and Prof. Jie Zhou.
+        I finished my bachelor's degree in Automation at Tsinghua University in 2025.
+      </p>
+      <p class="research-focus">
+        My current research focuses on <strong>multi-modal generative models</strong>, with a broad interest in the evolution of <strong>unified multimodal systems</strong> and <strong>agentic AI</strong>. I also serve as CTO of a startup dedicated to bringing <strong>AI to real-world applications</strong>.
+      </p>
+      <p class="contact-note">
+        Feel free to reach out to me at 📧 <a href="mailto:sml25@mails.tsinghua.edu.cn"><strong>sml25@mails.tsinghua.edu.cn</strong></a> for any collaboration opportunities!
+      </p>
+      <div class="contact-links">
+        <a href="mailto:sml25@mails.tsinghua.edu.cn" class="contact-item" target="_blank">
+          Email
+          <span class="contact-tooltip">sml25@mails.tsinghua.edu.cn</span>
+        </a>
+        <span class="separator">/</span>
+        <a href="https://github.com/shiml20" class="contact-item" target="_blank" rel="noopener noreferrer">
+          Github
+          <span class="contact-tooltip">https://github.com/shiml20</span>
+        </a>
+        <span class="separator">/</span>
+        <a href="https://shiml20.github.io/myblog/" class="contact-item" target="_blank" rel="noopener noreferrer">
+          Blog
+          <span class="contact-tooltip">熵减心流 · Blog</span>
+        </a>
+        <span class="separator">/</span>
+        <a href="tel:+8613256511260" class="contact-item">
+          Phone
+          <span class="contact-tooltip">+86 132 5651 1260</span>
+        </a>
+        <span class="separator">/</span>
+        <a href="weixin://" class="contact-item" :class="{ copied: copiedWeChat }" @click.prevent="copyToClipboard('13256511260')">
+          {{ copiedWeChat ? 'Copied!' : 'WeChat' }}
+          <span class="contact-tooltip">13256511260</span>
+        </a>
+      </div>
+    </div>
+    <div class="profile-image">
+      <img src="/images/sml.jpg" alt="Minglei Shi" class="profile-photo" />
+    </div>
+  </div>
+</div>
