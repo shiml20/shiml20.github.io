@@ -4,9 +4,15 @@
     <p class="equal-contribution">* equal contribution</p>
     
     <div class="publication-item" v-for="(pub, index) in publications" :key="index">
-      <div class="pub-image">
+      <button
+        type="button"
+        class="pub-image"
+        :aria-label="`Enlarge figure: ${pub.title}`"
+        aria-haspopup="dialog"
+        @click="figure = pub.image"
+      >
         <img :src="pub.image" :alt="pub.title" loading="lazy" />
-      </div>
+      </button>
       <div class="pub-details">
         <a :href="pub.projectPage" class="pub-title" target="_blank">
           {{ pub.title }}
@@ -22,75 +28,93 @@
         <p class="pub-description">{{ pub.description }}</p>
       </div>
     </div>
+    <el-image-viewer
+      v-if="figure"
+      :url-list="[figure]"
+      teleported
+      hide-on-click-modal
+      @close="figure = null"
+    />
   </div>
 </template>
 
 <script setup>
+import { ref } from 'vue'
 import { publications } from '../../content/publications.js'
+
+const figure = ref(null)
 </script>
 
 <style scoped>
 .publications-section {
-  margin-bottom: 40px;
-}
-
-h2 {
-  color: var(--text-primary);
-  font-size: var(--h2-size);
-  margin-bottom: var(--spacing-lg);
-  font-weight: 700;
-  position: relative;
-  padding-bottom: var(--spacing-xs);
-}
-
-h2::after {
-  content: '';
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  width: 50px;
-  height: 3px;
-  background: var(--primary-color);
-  border-radius: 2px;
+  margin-bottom: 0.5rem;
 }
 
 .equal-contribution {
-  color: var(--text-body);
-  margin-bottom: 25px;
+  color: var(--text-secondary);
+  margin: -0.4rem 0 1.4rem;
   font-style: italic;
   font-size: var(--text-base);
 }
 
 .publication-item {
   display: flex;
-  gap: var(--spacing-lg);
-  margin-bottom: 30px;
-  padding: 22px;
-  background: var(--bg-card);
-  border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-sm);
-  transition: all 0.3s ease;
-  border: 1px solid var(--border-medium);
+  gap: 1.35rem;
+  margin: 0;
+  padding: 1.35rem 0;
+  background: transparent;
+  border: none;
+  border-top: 1px solid var(--border-medium);
+  box-shadow: none;
 }
 
-.publication-item:hover {
-  box-shadow: var(--shadow-lg);
-  transform: translateY(-3px);
-  border-color: var(--border-active);
+.publication-item:first-of-type {
+  border-top: none;
+  padding-top: 0.2rem;
+}
+
+.pub-image {
+  flex: none;
+  align-self: center;
+  width: min(34%, 280px);
+  padding: 0;
+  border: 1px solid var(--border-medium);
+  border-radius: var(--radius-sm);
+  background: white;
+  cursor: zoom-in;
+  transition: border-color 160ms var(--ease-out);
+}
+
+.pub-image:is(:hover, :focus-visible) {
+  border-color: var(--primary-color);
+}
+
+.pub-image img {
+  /* Keep the same frame for panoramic diagrams and near-square figures. */
+  display: block;
+  width: 100%;
+  aspect-ratio: 8 / 5;
+  max-height: 200px;
+  object-fit: contain;
+  padding: 6px;
+  border-radius: inherit;
 }
 
 .pub-details {
   flex: 1;
+  min-width: 0;
 }
 
 .pub-title {
-  font-size: 1.1em;
-  font-weight: 600;
+  font-family: var(--font-serif);
+  font-size: 1.12em;
+  font-weight: 650;
   color: var(--text-primary);
   text-decoration: none;
-  transition: color 0.3s ease;
   display: block;
-  margin-bottom: var(--spacing-xs);
+  margin-bottom: 0.35rem;
+  line-height: 1.35;
+  transition: color 160ms var(--ease-out);
 }
 
 .pub-title:hover {
@@ -99,8 +123,8 @@ h2::after {
 
 .pub-authors {
   color: var(--text-body);
-  line-height: 1.6;
-  margin-bottom: 5px;
+  line-height: 1.55;
+  margin-bottom: 0.25rem;
   font-size: var(--text-base);
 }
 
@@ -112,124 +136,58 @@ h2::after {
 .pub-venue {
   color: var(--text-secondary);
   font-style: italic;
-  margin-bottom: var(--spacing-xs);
+  margin-bottom: 0.55rem;
   font-size: var(--text-base);
 }
 
 .pub-links {
-  margin-bottom: 10px;
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: 0.45rem;
+  margin-bottom: 0.55rem;
 }
 
 .pub-link {
-  display: inline-block;
-  padding: 6px 14px;
-  background: linear-gradient(135deg, #faf8ff 0%, #f5f3ff 100%);
-  color: #9077da;
-  text-decoration: none;
-  border-radius: 8px;
-  transition: all 0.3s ease;
+  display: inline-flex;
+  align-items: center;
+  padding: 0.2rem 0.65rem;
+  border-radius: 999px;
+  border: 1px solid var(--border-medium);
+  color: var(--primary-hover);
+  background: var(--bg-surface);
   font-size: var(--text-sm);
-  font-weight: 500;
-  border: 1px solid #f3e8ff;
-  box-shadow: 0 1px 2px rgba(139, 92, 246, 0.03);
+  font-weight: 550;
+  text-decoration: none;
+  transition: color 160ms var(--ease-out), border-color 160ms var(--ease-out), background 160ms var(--ease-out);
 }
 
 .pub-link:hover {
-  background: linear-gradient(135deg, #f3e8ff 0%, #e9d5ff 100%);
-  color: #8b5cf6;
-  transform: translateY(-2px);
-  box-shadow: 0 4px 8px rgba(139, 92, 246, 0.15);
-  border-color: #e9d5ff;
-}
-
-.pub-link::before {
-  content: '';
-  margin-right: 0;
+  color: var(--primary-color);
+  border-color: var(--primary-color);
+  background: var(--bg-hover);
 }
 
 .pub-description {
   color: var(--text-body);
-  line-height: 1.7;
+  line-height: 1.65;
   font-size: var(--text-base);
+  margin: 0;
 }
 
-.pub-image {
-  flex-shrink: 0;
-  width: 280px;
-  aspect-ratio: 11 / 9;
-  overflow: hidden;
-  background: var(--bg-card);
-}
-
-.pub-image img {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  border-radius: var(--radius-md);
-  box-shadow: var(--shadow-sm);
-  transition: all 0.3s ease;
-}
-
-.pub-image img:hover {
-  transform: scale(1.02);
-  box-shadow: var(--shadow-md);
-}
-
-/* 中等屏幕 (小笔记本、大平板) */
-@media (max-width: 1200px) {
-  .pub-image {
-    width: 240px;
-  }
-}
-
-/* 平板竖屏 */
-@media (max-width: 992px) {
-  .pub-image {
-    width: 200px;
-  }
-}
-
-/* 手机横屏 / 小平板 */
 @media (max-width: 768px) {
   .publication-item {
     flex-direction: column;
-    padding: var(--spacing-md);
+    gap: 0.85rem;
   }
-  
+
   .pub-image {
-    width: 70%;
-    max-width: 320px;
-    margin: 0 auto;
-  }
-  
-  .pub-title {
-    font-size: 1em;
-  }
-  
-  .pub-authors,
-  .pub-venue,
-  .pub-link,
-  .pub-description {
-    font-size: var(--text-sm);
+    width: min(100%, 360px);
   }
 }
 
-/* 手机竖屏 */
 @media (max-width: 480px) {
-  .pub-image {
-    width: 75%;
-    max-width: 280px;
-  }
-  
   .pub-title {
-    font-size: 0.95em;
-  }
-  
-  .publication-item {
-    padding: var(--spacing-sm);
+    font-size: 1.05em;
   }
 }
 </style>

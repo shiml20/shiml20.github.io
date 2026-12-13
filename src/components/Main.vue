@@ -91,36 +91,37 @@ export default {
   </div>
 </template>
 
+
 <style scoped>
 .main-layout {
-  max-width: 1400px;
+  max-width: 1120px;
   margin: 0 auto;
-  padding: 0px 24px 80px;
+  padding: 12px 24px 80px;
   display: flex;
   flex-direction: row;
-  gap: 32px;
+  gap: 40px;
   align-items: flex-start;
 }
 
 .side-nav {
-  width: 220px;
+  width: 200px;
   flex-shrink: 0;
-  background: var(--bg-card);
-  border-radius: var(--radius-sm);
-  padding: 24px 16px;
-  border: none;
+  padding: 8px 0 24px;
   position: sticky;
   top: 20px;
   max-height: calc(100vh - 40px);
   overflow-y: auto;
+  background: transparent;
+  border: none;
 }
 
 .side-nav h3 {
-  font-size: 14px;
-  font-weight: 600;
-  letter-spacing: 0.3px;
-  color: var(--text-primary);
-  margin-bottom: 12px;
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 650;
+  letter-spacing: 0.08em;
+  color: var(--text-secondary);
+  margin-bottom: 14px;
   text-transform: uppercase;
 }
 
@@ -130,32 +131,32 @@ export default {
   margin: 0;
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 2px;
 }
 
 .side-nav li a {
   color: var(--text-secondary);
   text-decoration: none;
+  font-family: var(--font-sans);
   font-size: 14px;
-  line-height: 1.5;
+  line-height: 1.45;
   display: block;
-  padding: 4px 8px;
-  border-radius: 4px;
-  transition: all 0.2s ease;
+  padding: 7px 10px;
+  border-radius: var(--radius-sm);
+  border-left: 2px solid transparent;
+  transition: color 160ms var(--ease-out), background 160ms var(--ease-out), border-color 160ms var(--ease-out);
 }
 
 .side-nav li a:hover {
   color: var(--primary-color);
   background: var(--bg-hover);
-  text-decoration: none;
 }
 
 .side-nav li a.active {
-  color: var(--primary-color);
+  color: var(--primary-hover);
   background: var(--bg-hover);
   font-weight: 600;
-  border-left: 2px solid var(--primary-color);
-  padding-left: 6px;
+  border-left-color: var(--primary-color);
 }
 
 .content-area {
@@ -165,10 +166,9 @@ export default {
 }
 
 .content-section {
-  margin-bottom: 5px;
-  padding: 2px 40px;
-  background: var(--bg-card);
-  border-radius: 0;
+  margin-bottom: 2.4rem;
+  padding: 0;
+  background: transparent;
   border: none;
 }
 
@@ -179,55 +179,53 @@ export default {
 @media (max-width: 992px) {
   .main-layout {
     flex-direction: column;
-    padding: 28px 16px 64px;
+    padding: 8px 16px 64px;
+    gap: 12px;
   }
 
   .side-nav {
     position: static;
-    height: auto;
     width: 100%;
-    padding: 22px;
+    max-height: none;
+    padding: 0 0 8px;
+    border-bottom: 1px solid var(--border-medium);
   }
 
-  .content-section {
-    padding: 24px;
+  .side-nav ul {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 4px 2px;
+  }
+
+  .side-nav li a {
+    border-left: none;
+    border-bottom: 2px solid transparent;
+    padding: 6px 10px;
+  }
+
+  .side-nav li a.active {
+    border-left: none;
+    border-bottom-color: var(--primary-color);
   }
 }
 
 @media (max-width: 768px) {
   .main-layout {
-    padding: 20px 12px 48px;
+    padding: 4px 12px 48px;
   }
 
-  .side-nav {
-    padding: 16px;
-  }
-
-  .content-section {
-    padding: 18px;
-  }
-  
   .content-section h2 {
-    font-size: 1.5em;
+    font-size: 1.4em;
   }
 }
 
 @media (max-width: 480px) {
   .main-layout {
-    padding: 16px 8px 40px;
+    padding: 0 8px 40px;
   }
 
-  .side-nav {
-    padding: 12px;
-  }
-
-  .content-section {
-    padding: 14px;
-  }
-  
   .content-section h2 {
-    font-size: 1.3em;
+    font-size: 1.25em;
   }
 }
-
 </style>

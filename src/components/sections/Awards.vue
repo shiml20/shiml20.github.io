@@ -26,69 +26,41 @@ import { scholarships, otherAwards } from '../../content/awards.js'
 
 <style scoped>
 .awards-section {
-  margin-bottom: 40px;
-}
-
-h2 {
-  color: var(--text-primary);
-  font-size: var(--h2-size);
-  margin-bottom: var(--spacing-lg);
-  font-weight: 700;
-  position: relative;
-  padding-bottom: var(--spacing-xs);
-}
-
-h2::after {
-  content: '';
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  width: 50px;
-  height: 3px;
-  background: var(--primary-color);
-  border-radius: 2px;
+  margin-bottom: 0.5rem;
 }
 
 .card {
-  background: var(--bg-card);
-  border-radius: var(--radius-lg);
-  padding: 22px;
-  margin: var(--spacing-lg) 0;
-  box-shadow: var(--shadow-sm);
-  transition: all 0.3s ease;
-  border: 1px solid var(--border-medium);
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  border-radius: 0;
+  padding: 0;
+  margin: 0 0 1.8rem;
 }
 
-.card:hover {
-  box-shadow: var(--shadow-lg);
-  transform: translateY(-3px);
-  border-color: var(--border-active);
+.card:last-child {
+  margin-bottom: 0;
 }
 
 h3 {
-  margin-top: 0;
-  margin-bottom: var(--spacing-lg);
+  margin: 0 0 0.85rem;
   color: var(--text-primary);
-  font-size: var(--h3-size);
-  font-weight: 600;
-  padding-bottom: var(--spacing-xs);
-  border-bottom: 2px solid var(--primary-color);
+  font-family: var(--font-serif);
+  font-size: 1.15rem;
+  font-weight: 650;
+  padding-bottom: 0.45rem;
+  border-bottom: 1px solid var(--border-medium);
 }
 
 .award-item {
   display: flex;
   justify-content: space-between;
   align-items: baseline;
-  margin: 10px 0;
-  padding: 10px 0;
-  border-bottom: 1px solid var(--border-medium);
-  transition: all 0.3s ease;
+  gap: 1rem;
+  margin: 0;
+  padding: 0.7rem 0;
+  border-bottom: 1px solid var(--border-light);
   font-size: var(--text-base);
-}
-
-.award-item:hover {
-  padding-left: var(--spacing-xs);
-  border-left: 3px solid var(--primary-color);
 }
 
 .award-item:last-child {
@@ -99,11 +71,7 @@ h3 {
   flex: 1;
   font-weight: 500;
   color: var(--text-body);
-  transition: color 0.3s ease;
-}
-
-.award-item:hover .award-title {
-  color: var(--text-primary);
+  min-width: 0;
 }
 
 .award-title :deep(strong) {
@@ -113,59 +81,18 @@ h3 {
 
 .award-date {
   flex-shrink: 0;
-  margin-left: var(--spacing-lg);
   color: var(--text-secondary);
   font-style: italic;
-  font-weight: 600;
+  font-weight: 550;
   white-space: nowrap;
-  transition: color 0.3s ease;
-  font-size: var(--text-base);
-}
-
-.award-item:hover .award-date {
-  color: var(--primary-color);
+  font-variant-numeric: tabular-nums;
 }
 
 @media (max-width: 768px) {
-  .card {
-    padding: var(--spacing-md);
-  }
-  
   .award-item {
     flex-direction: column;
-    gap: 6px;
+    gap: 0.2rem;
     align-items: flex-start;
-  }
-  
-  .award-title {
-    font-size: var(--text-sm);
-  }
-  
-  .award-date {
-    margin-left: 0;
-    font-size: var(--text-xs);
-  }
-  
-  h3 {
-    font-size: var(--text-lg);
-  }
-}
-
-@media (max-width: 480px) {
-  .card {
-    padding: var(--spacing-sm);
-  }
-  
-  .award-title {
-    font-size: var(--text-xs);
-  }
-  
-  .award-date {
-    font-size: 0.7em;
-  }
-  
-  h3 {
-    font-size: var(--text-md);
   }
 }
 </style>

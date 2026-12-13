@@ -1,5 +1,9 @@
 export const scholarships = [
   {
+    title: '<strong>National Scholarship for Graduate Students</strong>',
+    date: '2026'
+  },
+  {
     title: '<strong>Future Scholar Scholarship</strong> (For Ph.D with high academic potential)' ,
     date: '2025'
   },

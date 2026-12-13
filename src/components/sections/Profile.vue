@@ -22,34 +22,20 @@ export default {
 </script>
 
 <style scoped>
-.title {
-  font-family: 'Georgia', 'Palatino', 'Times New Roman', serif;
-  color: var(--text-primary);
-  font-weight: 300;
-  font-size: 1em;
-  text-align: center;
-  margin-bottom: var(--spacing-lg);
-}
-
-.profile-container {
-  background: rgba(255, 255, 255, 0.95);
-  border-radius: var(--radius-xl);
-  box-shadow: var(--shadow-md);
-  backdrop-filter: blur(10px);
-  padding: 35px;
-  max-width: 800px;
-  margin: 0 auto;
+.profile-section {
+  margin-bottom: 0.5rem;
 }
 
 .profile-content {
   display: flex;
-  gap: 60px;
-  padding: 35px ;
+  gap: 48px;
+  padding: 8px 0 12px;
   align-items: flex-start;
 }
 
 .profile-text {
   flex: 1;
+  min-width: 0;
 }
 
 .profile-text :deep(strong) {
@@ -58,42 +44,53 @@ export default {
 }
 
 .name {
-  font-family: 'Georgia', 'Palatino', 'Times New Roman', serif;
+  font-family: var(--font-serif);
   color: var(--text-primary);
-  font-weight: 700;
-  font-size: 2em;
-  text-align: center;
-  /* margin-top: 20px; */
-  margin-bottom: var(--spacing-lg);
-  word-break: keep-all;
-  overflow-wrap: normal;
+  font-weight: 650;
+  font-size: clamp(1.85rem, 3.2vw, 2.35rem);
+  text-align: left;
+  margin: 0 0 0.45rem;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+.title {
+  font-family: var(--font-serif);
+  color: var(--text-secondary);
+  font-weight: 450;
+  font-size: 1.05rem;
+  text-align: left;
+  margin: 0 0 1.25rem;
 }
 
 .profile-text p {
   color: var(--text-body);
-  line-height: 1.7;
-  margin-bottom: var(--spacing-lg);
+  line-height: 1.75;
+  margin-bottom: 1rem;
   font-size: var(--text-md);
 }
 
 .contact-links {
-  text-align: center;
-  margin-top: var(--spacing-lg);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 0.15rem;
+  align-items: center;
+  margin-top: 1.25rem;
   font-size: var(--text-base);
 }
 
 .separator {
   color: var(--text-secondary);
-  margin: 0 var(--spacing-xs);
+  margin: 0 0.35rem;
 }
 
 .contact-item {
   color: var(--text-body);
   cursor: pointer;
-  transition: color 0.3s ease;
+  transition: color 160ms var(--ease-out);
   position: relative;
   display: inline-block;
-  padding: 4px var(--spacing-xs);
+  padding: 4px 6px;
   font-weight: 500;
   text-decoration: none;
 }
@@ -103,7 +100,7 @@ export default {
 }
 
 .contact-item.copied {
-  color: #16a34a;
+  color: var(--primary-hover);
   font-weight: 600;
 }
 
@@ -111,89 +108,78 @@ export default {
   visibility: hidden;
   opacity: 0;
   position: absolute;
-  top: 100%;
+  top: calc(100% + 6px);
   left: 50%;
   transform: translateX(-50%);
-  background: rgba(59, 44, 95, 0.95);
-  color: white;
-  padding: 6px var(--spacing-sm);
+  background: var(--text-primary);
+  color: #fafafc;
+  padding: 6px 10px;
   border-radius: var(--radius-sm);
   font-size: var(--text-xs);
   white-space: nowrap;
-  transition: opacity 0.3s ease;
-  margin-top: var(--spacing-xs);
+  transition: opacity 160ms var(--ease-out);
   z-index: 1000;
-  box-shadow: var(--shadow-md);
+  pointer-events: none;
 }
 
-.contact-tooltip::before {
-  content: '';
-  position: absolute;
-  bottom: 100%;
-  left: 50%;
-  transform: translateX(-50%);
-  border: 6px solid transparent;
-  border-bottom-color: rgba(59, 44, 95, 0.95);
-}
-
-.contact-item:hover .contact-tooltip {
+.contact-item:hover .contact-tooltip,
+.contact-item:focus-visible .contact-tooltip {
   visibility: visible;
   opacity: 1;
 }
 
 .profile-image {
   flex-shrink: 0;
-  width: 230px;
+  width: 210px;
 }
 
 .profile-image img {
   width: 100%;
   border-radius: var(--radius-full);
-  box-shadow: var(--shadow-lg);
-  transition: all 0.4s ease;
-}
-
-.profile-image img:hover {
-  transform: scale(1.04);
-  box-shadow: var(--shadow-xl);
+  border: 1px solid var(--border-medium);
+  display: block;
 }
 
 @media (max-width: 768px) {
   .profile-content {
-    flex-direction: column;
+    flex-direction: column-reverse;
     align-items: center;
+    gap: 24px;
+    text-align: center;
   }
-  
+
+  .name,
+  .title {
+    text-align: center;
+  }
+
   .profile-image {
-    width: 180px;
+    width: 160px;
   }
-  
-  .name {
-    font-size: 1.8em;
-    text-align: center;
-  }
-  
-  .bio {
-    font-size: var(--text-base);
-    text-align: center;
-  }
-  
-  .contacts {
+
+  .contact-links {
     justify-content: center;
   }
 }
 
 @media (max-width: 480px) {
   .name {
-    font-size: 1.5em;
+    font-size: 1.55rem;
   }
-  
-  .bio {
-    font-size: var(--text-sm);
-  }
-  
+
   .profile-image {
-    width: 150px;
+    width: 136px;
+  }
+
+  .separator {
+    display: none;
+  }
+
+  .contact-item {
+    border: 1px solid var(--border-medium);
+    border-radius: 999px;
+    padding: 6px 12px;
+    margin: 2px;
   }
 }
 </style>
