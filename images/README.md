@@ -4,7 +4,7 @@ Vite publishes this directory at `/images/`. Keep filenames and extensions case-
 
 - Profile photo: `sml.jpg`, referenced by `src/content/profile.html`.
 - Publication thumbnails: set `image` in `src/content/publications.js`, e.g. `./images/evogui_method.png`.
-- Gallery: add photos under `photography/<album>/` and update `categories` in `src/content/photography.js`. Each image needs an ID unique within its album, a `src` and a `caption`. The display order follows the array.
+- Gallery: add photos under `photography/` and append `{ file: 'path/inside/photography.jpg', alt: 'Description' }` to `photos` in `src/content/photography.js`. Run `python3 scripts/photo-previews.py` from the repository root to generate WebP previews and layout dimensions.
 
 ## Image Specifications:
 
@@ -14,4 +14,4 @@ Vite publishes this directory at `/images/`. Keep filenames and extensions case-
 
 ## Preview
 
-Run `npm run build` followed by `npm run preview` from the repository root. Open each updated album and check the full-size photos as well as the thumbnails.
+Run `npm run build` followed by `npm run preview` from the repository root. Check the gallery thumbnails and full-size photos.
