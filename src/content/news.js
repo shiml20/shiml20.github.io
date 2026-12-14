@@ -1,5 +1,9 @@
 export const newsItems = [
   {
+    date: '2026-12',
+    content: '🚀 Try <a href="https://seed.bytedance.com/en/seedream5_5" target="_blank" rel="noopener noreferrer">Seedream 5.5</a>, our most advanced image model. Create strikingly realistic images and refine them through 100 rounds of editing.'
+  },
+  {
     date: '2026-07',
     content: '🔥 EvoGUI is released: an evolution-aware benchmark for GUI state-transition understanding. Read the paper <a href="https://arxiv.org/abs/2607.17050" target="_blank" rel="noopener noreferrer">here</a>.'
   },

@@ -1,7 +1,7 @@
 export const experiences = [
   {
     company: 'Seedream Team, ByteDance Seed',
-    position: 'Unified Understanding and Generation Research Intern',
+    position: 'Researcher and Engineer',
     date: '2026.01 - Present',
     location: 'Beijing'
   },
