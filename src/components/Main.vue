@@ -1,5 +1,6 @@
 <script>
 import Profile from './sections/Profile.vue'
+import Writing from './sections/Writing.vue'
 import News from './sections/News.vue'
 import Publications from './sections/Publications.vue'
 import Experience from './sections/Experience.vue'
@@ -10,6 +11,7 @@ import Photography from './sections/Photography.vue'
 export default {
   components: {
     Profile,
+    Writing,
     News,
     Publications,
     Experience,
@@ -22,6 +24,7 @@ export default {
       activeSection: 'profile',
       navItems: [
         { label: 'About', href: '#profile', id: 'profile' },
+        { label: 'Writing', href: '#writing', id: 'writing' },
         { label: 'News', href: '#news', id: 'news' },
         { label: 'Publications', href: '#publications', id: 'publications' },
         { label: 'Experience', href: '#experience', id: 'experience' },
@@ -32,18 +35,39 @@ export default {
     }
   },
   mounted() {
-    const sections = document.querySelectorAll('section[id], #photography')
-    this._observer = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          this.activeSection = entry.target.id
-        }
+    const sections = this.$el.querySelectorAll('main > section[id]')
+    const update = () => {
+      // The collapsed gallery is shorter than the viewport at the end of the page.
+      if (window.scrollY > 0 && window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2) {
+        this.activeSection = sections[sections.length - 1].id
+        return
+      }
+      let active = sections[0]
+      for (const section of sections) {
+        if (section.getBoundingClientRect().top > window.innerHeight * 0.22) break
+        active = section
+      }
+      this.activeSection = active.id
+    }
+    this._onScroll = () => {
+      if (this._frame) return
+      this._frame = requestAnimationFrame(() => {
+        this._frame = null
+        update()
       })
-    }, { rootMargin: '-20% 0px -65% 0px' })
-    sections.forEach(s => this._observer.observe(s))
+    }
+    window.addEventListener('scroll', this._onScroll, { passive: true })
+    this._observer = new ResizeObserver(update)
+    this._observer.observe(this.$el)
+    if (location.hash === '#photography') {
+      document.getElementById('photography')?.scrollIntoView({ behavior: 'instant' })
+    }
+    update()
   },
   beforeUnmount() {
-    if (this._observer) this._observer.disconnect()
+    this._observer.disconnect()
+    window.removeEventListener('scroll', this._onScroll)
+    cancelAnimationFrame(this._frame)
   }
 }
 </script>
@@ -55,7 +79,7 @@ export default {
         <h3>Contents</h3>
         <ul>
           <li v-for="item in navItems" :key="item.href">
-            <a :href="item.href" :class="{ active: activeSection === item.id }">{{ item.label }}</a>
+            <a :href="item.href" :aria-current="activeSection === item.id ? 'location' : null">{{ item.label }}</a>
           </li>
         </ul>
       </nav>
@@ -63,6 +87,9 @@ export default {
     <main class="content-area">
       <section id="profile" class="content-section">
         <Profile/>
+      </section>
+      <section id="writing" class="content-section">
+        <Writing/>
       </section>
       
       <section id="news" class="content-section">
@@ -152,7 +179,7 @@ export default {
   background: var(--bg-hover);
 }
 
-.side-nav li a.active {
+.side-nav li a[aria-current] {
   color: var(--primary-hover);
   background: var(--bg-hover);
   font-weight: 600;
@@ -162,7 +189,12 @@ export default {
 .content-area {
   flex: 1;
   min-width: 0;
+  width: 100%;
   padding: 0;
+}
+
+.content-area > section {
+  scroll-margin-top: 1.75rem;
 }
 
 .content-section {
@@ -203,7 +235,7 @@ export default {
     padding: 6px 10px;
   }
 
-  .side-nav li a.active {
+  .side-nav li a[aria-current] {
     border-left: none;
     border-bottom-color: var(--primary-color);
   }

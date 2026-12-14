@@ -28,7 +28,7 @@ export default {
 
 .profile-content {
   display: flex;
-  gap: 48px;
+  gap: clamp(24px, 4vw, 48px);
   padding: 8px 0 12px;
   align-items: flex-start;
 }
@@ -39,15 +39,17 @@ export default {
 }
 
 .profile-text :deep(strong) {
-  color: var(--primary-color);
+  color: var(--text-primary);
   font-weight: 600;
 }
+
+.profile-text a :deep(strong) { color: inherit; }
 
 .name {
   font-family: var(--font-serif);
   color: var(--text-primary);
   font-weight: 650;
-  font-size: clamp(1.85rem, 3.2vw, 2.35rem);
+  font-size: clamp(2rem, 3.6vw, 2.8rem);
   text-align: left;
   margin: 0 0 0.45rem;
   line-height: 1.2;
@@ -63,11 +65,12 @@ export default {
   margin: 0 0 1.25rem;
 }
 
-.profile-text p {
+.profile-text p:not(.title) {
   color: var(--text-body);
   line-height: 1.75;
   margin-bottom: 1rem;
   font-size: var(--text-md);
+  overflow-wrap: anywhere;
 }
 
 .contact-links {
@@ -85,7 +88,7 @@ export default {
 }
 
 .contact-item {
-  color: var(--text-body);
+  color: var(--primary-color);
   cursor: pointer;
   transition: color 160ms var(--ease-out);
   position: relative;
@@ -96,7 +99,9 @@ export default {
 }
 
 .contact-item:hover {
-  color: var(--primary-color);
+  color: var(--primary-hover);
+  text-decoration: underline;
+  text-underline-offset: .2em;
 }
 
 .contact-item.copied {
@@ -130,7 +135,7 @@ export default {
 
 .profile-image {
   flex-shrink: 0;
-  width: 210px;
+  width: min(25%, 192px);
 }
 
 .profile-image img {
@@ -145,7 +150,7 @@ export default {
     flex-direction: column-reverse;
     align-items: center;
     gap: 24px;
-    text-align: center;
+    text-align: left;
   }
 
   .name,

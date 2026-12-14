@@ -1,55 +1,24 @@
-export const categories = [
-  {
-    id: 1,
-    title: 'Nature',
-    description: '',
-    color: 'green',
-    images: [
-      { id: 1, src: './images/photography/nature/photo_01.jpg', caption: '' },
-      { id: 2, src: './images/photography/nature/photo_02.jpg', caption: '' },
-      { id: 3, src: './images/photography/nature/photo_03.jpg', caption: '' },
-      { id: 4, src: './images/photography/nature/photo_05.jpg', caption: '' },
-      { id: 5, src: './images/photography/nature/photo_06.jpg', caption: '' },
-      { id: 6, src: './images/photography/nature/photo_07.jpg', caption: '' },
-      { id: 7, src: './images/photography/nature/photo_08.jpg', caption: '' },
-      { id: 8, src: './images/photography/nature/photo_09.jpg', caption: '' },
-    ]
-  },
-  {
-    id: 2,
-    title: 'Ocean',
-    description: '',
-    color: 'blue',
-    images: [
-      { id: 9, src: './images/photography/ocean/photo_26.jpg', caption: '' },
-      { id: 10, src: './images/photography/ocean/photo_27.jpg', caption: '' },
-      { id: 11, src: './images/photography/ocean/photo_28.jpg', caption: '' },
-      { id: 12, src: './images/photography/ocean/photo_29.jpg', caption: '' },
-      { id: 13, src: './images/photography/ocean/260221-qingdao-日出-1-compressed.jpg', caption: '' },
-      { id: 14, src: './images/photography/ocean/260221-qingdao-日出-2-compressed.jpg', caption: '' },
-    ]
-  },
-  {
-    id: 3,
-    title: 'City',
-    description: '',
-    color: 'purple',
-    images: [
-      { id: 15, src: './images/photography/buildings/photo_14.jpg', caption: '' },
-      { id: 16, src: './images/photography/buildings/photo_16.jpg', caption: '' },
-      { id: 17, src: './images/photography/buildings/photo_19.jpg', caption: '' },
-    ]
-  },
-  {
-    id: 4,
-    title: 'Animals',
-    description: '',
-    color: 'orange',
-    images: [
-      { id: 18, src: './images/photography/animals/photo_31.jpg', caption: '' },
-      { id: 19, src: './images/photography/animals/photo_32.jpg', caption: '' },
-      { id: 20, src: './images/photography/animals/photo_33.jpg', caption: '' },
-      { id: 21, src: './images/photography/animals/photo_35.jpg', caption: '' },
-    ]
-  },
+// Order here is also the viewing order. Paths are relative to public/images/photography/.
+export const photos = [
+  { file: 'ocean/260221-qingdao-日出-1-compressed.jpg', alt: 'Sunrise in Qingdao' },
+  { file: 'nature/photo_01.jpg', alt: 'Landscape' },
+  { file: 'animals/photo_31.jpg', alt: 'Wildlife' },
+  { file: 'buildings/photo_14.jpg', alt: 'Architecture' },
+  { file: 'ocean/photo_26.jpg', alt: 'Seascape' },
+  { file: 'nature/photo_03.jpg', alt: 'A winding stream through golden grassland', featured: 3 },
+  { file: 'animals/photo_32.jpg', alt: 'Wildlife' },
+  { file: 'ocean/photo_29.jpg', alt: 'Seascape' },
+  { file: 'buildings/photo_16.jpg', alt: 'Architecture' },
+  { file: 'nature/photo_05.jpg', alt: 'Autumn hillside above a sunlit pasture', featured: 2 },
+  { file: 'ocean/photo_27.jpg', alt: 'Seascape' },
+  { file: 'animals/photo_33.jpg', alt: 'Wildlife' },
+  { file: 'nature/photo_02.jpg', alt: 'Golden woodland stretching to the horizon', featured: 1 },
+  { file: 'ocean/260221-qingdao-日出-2-compressed.jpg', alt: 'Sunrise in Qingdao' },
+  { file: 'nature/photo_06.jpg', alt: 'Grazing animals among trees in the autumn grass', featured: 4 },
+  { file: 'buildings/photo_19.jpg', alt: 'Architecture' },
+  { file: 'ocean/photo_28.jpg', alt: 'Seascape' },
+  { file: 'nature/photo_07.jpg', alt: 'Landscape' },
+  { file: 'animals/photo_35.jpg', alt: 'Wildlife' },
+  { file: 'nature/photo_08.jpg', alt: 'Landscape' },
+  { file: 'nature/photo_09.jpg', alt: 'Landscape' },
 ]

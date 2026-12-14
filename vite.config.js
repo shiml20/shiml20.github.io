@@ -24,6 +24,18 @@ export default defineConfig({
     }),
   ],
   base:'/',
+  build: {
+    rollupOptions: {
+      input: {
+        home: fileURLToPath(new URL('./index.html', import.meta.url)),
+        photography: fileURLToPath(new URL('./photography/index.html', import.meta.url)),
+      },
+    },
+  },
+  // Mirror the GitHub Pages subpath when previewing both sites locally.
+  preview: {
+    proxy: { '/myblog/': 'http://127.0.0.1:4321' },
+  },
   resolve: {
     alias: {
       '@': fileURLToPath(new URL('./src', import.meta.url))

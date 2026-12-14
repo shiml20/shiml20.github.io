@@ -66,7 +66,7 @@ shiml20.github.io/
 - [Experience](src/content/experience.js)：在 `experiences` 中维护团队、职位、时间和地点。
 - [Honors & Awards](src/content/awards.js)：`scholarships` 为奖学金，`otherAwards` 为其他荣誉。
 - [Miscellaneous](src/content/miscellaneous.html)：审稿、学生工作、兴趣及社会实践。
-- [Photography](src/content/photography.js)：在 `categories` 中维护相册及其 `images`，分类 ID 使用不重复的正整数，每组内的图片 ID 不能重复。
+- [Photography](src/content/photography.js)：在 `photos` 数组中按展示顺序添加照片，不分组。
 
 两个 HTML 文件是 Vue 模板，保留其中的指令和绑定。列表按文件内顺序显示，不自动排序。动态正文、论文作者和奖学金标题会按 HTML 渲染，只填写自己核对过的内容。
 
@@ -115,61 +115,12 @@ shiml20.github.io/
 --bg-gradient-end: #fce7f3;
 ```
 
-## 摄影作品组件
+## 摄影与写作
 
-### 组件位置
-相册数据在 `src/content/photography.js`，展示及键盘交互在 `src/components/sections/Photography.vue`。
-
-### 核心功能（v3.1）
-- 支持最多 10 个便利贴分类
-- 每个分类可包含多张图片
-- Grid 响应式多行布局
-- 10 种预设颜色主题
-- 左右箭头导航 + 缩略图快速切换
-- 图片索引指示器（1/3）
-
-### 数据结构示例
-```javascript
-export const categories = [
-  { 
-    id: 1, 
-    title: 'Sunset', 
-    description: '日落时分', 
-    color: 'yellow',
-    images: [
-      { id: 1, src: '/images/sunset1.jpg', caption: '黄昏海滩' },
-      { id: 2, src: '/images/sunset2.jpg', caption: '城市日落' },
-    ]
-  },
-]
-```
-
-### 10 种颜色主题
-| 颜色 | 渐变色 | 适合主题 |
-|------|--------|---------|
-| `yellow` | #fef9c3 → #fde68a | 日落、秋天、温暖 |
-| `purple` | #ddd6fe → #c4b5fd | 城市、夜景、科技 |
-| `blue` | #bfdbfe → #93c5fd | 天空、海洋、清新 |
-| `orange` | #fed7aa → #fdba74 | 活力、热情、美食 |
-| `green` | #bbf7d0 → #86efac | 自然、森林、生机 |
-| `pink` | #fbcfe8 → #f9a8d4 | 樱花、浪漫、柔和 |
-| `red` | #fecaca → #fca5a5 | 激情、节日、火焰 |
-| `teal` | #99f6e4 → #5eead4 | 海洋、冰雪、宁静 |
-| `indigo` | #c7d2fe → #a5b4fc | 梦幻、神秘、夜空 |
-| `amber` | #fde68a → #fcd34d | 金秋、丰收、温馨 |
-
-### 便利贴设计（v3.1）
-- 顶部徽章条显示 "X PHOTOS"
-- 标题和描述居中显示
-- 选中状态：紫色渐变背景 + 白色文字
-- 顶部徽章有虚线分隔效果
-
-### 用户交互
-- **默认状态**：便利贴轻微旋转
-- **鼠标悬停**：便利贴抬起，旋转归零
-- **点击选中**：便利贴变为紫色，展开第一张图片
-- **再次点击**：收起图片
-- **图片浏览**：左右箭头切换，缩略图快速跳转
+- 首页摄影区按 `featured: 1` 到 `featured: 4` 展示四张精选，展开后仍按 `photos` 原顺序排列。更换精选只需转移对应编号。点击标题或「View all」进入独立的 `/photography/`；点击预览图会定位到相册中的对应照片。相册内点击查看原图，方向键切换，Esc 关闭。
+- 把照片放在 `public/images/photography/`，在 `src/content/photography.js` 的 `photos` 中加一项，例如 `{ file: 'ocean/photo_26.jpg', alt: 'Seascape' }`。`file` 为相对路径且不能重复，`caption` 为可选图注。文件夹不影响页面分区。
+- 在仓库根目录运行 `python3 scripts/photo-previews.py`（需要 Pillow 和 Node），提交生成的 `public/images/photography/previews/` 与 `src/content/photo-sizes.json`。未生成缩略图时页面会回退到原图。删除照片时一并清理不再公开的原图及缩略图。
+- 主页从同域 `/myblog/writing.json` 读取最近三篇公开文章，数据在博客构建时产生。接口不可用时仍显示博客链接。两个项目同时本地预览时，先启动博客预览，再启动主页预览。
 
 ## 部署到 GitHub Pages
 
